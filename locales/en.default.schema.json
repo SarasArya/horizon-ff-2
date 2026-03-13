@@ -1223,7 +1223,9 @@
     "pdp_verified": "Verified purchase",
     "pdp_paid_review": "Paid review",
     "pdp_helpful_up": "Helpful count",
-    "pdp_helpful_down": "Not helpful count"
+    "pdp_helpful_down": "Not helpful count",
+    "pdp_factor_form_value": "Factor Form value",
+    "pdp_others_value": "Others value"
   },
   "text_defaults": {
     "accordion_heading": "Accordion heading",

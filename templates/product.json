@@ -1,13 +1,4 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
- {
+{
   "sections": {
     "main": {
       "type": "pdp-buybox",
@@ -37,30 +28,42 @@
         {
           "type": "review",
           "settings": {
-            "quote": "I instantly loved it. I loved the convenience of one pack for all my greens and I loved the taste.",
-            "author": "Nicole B.",
+            "avatar": "shopify://shop_images/greens-nicole-b-1-fe47c605.png",
+            "quote": "\"The taste is a lot better than the greens powder I'm usually taking\"",
+            "author": "Nicole B.  |  Paid review†",
             "has_video": true
           }
         },
         {
           "type": "review",
           "settings": {
-            "quote": "It's just an investment in your overall health; it's a really great investment and a great way to take care of your body.",
-            "author": "Sarah M.",
+            "avatar": "shopify://shop_images/greens-nicole-b-1-0d1017b5.png",
+            "quote": "\"It's delivered right to your door, for a very fair price, so I highly recommend it\"",
+            "author": "Brian L.  |  Paid review†",
             "has_video": false
           }
         },
         {
           "type": "review",
           "settings": {
-            "quote": "I haven't missed a day yet. It's the first thing I do, and it just helps me stay focused throughout the day.",
-            "author": "James K.",
+            "avatar": "shopify://shop_images/greens-nicole-b-1-b75cfeb2.png",
+            "quote": "\"I feel like I have more energy and ability to focus\"",
+            "author": "Omni P.  |  Paid review†",
+            "has_video": false
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "avatar": "shopify://shop_images/greens-nicole-b-1-562c07bc.png",
+            "quote": "\"The ritual of having it first thing in the morning has been a positive\"",
+            "author": "Zack S. | Paid review†",
             "has_video": false
           }
         }
       ],
       "settings": {
-        "heading": "Over 5,000 5-star reviews on Trustpilot",
+        "heading": "Over 5,000 5-star reviews\non Trustpilot",
         "padding_top": 40,
         "padding_bottom": 40
       }
@@ -102,51 +105,27 @@
         {
           "type": "table-section-header",
           "settings": {
-            "title": "Ingredients"
+            "title": "Taste Comparison"
           }
         },
         {
           "type": "table-row",
           "settings": {
-            "feature_text": "Organic Greens",
+            "feature_text": "#1 in taste, texture & aroma",
             "factor_form_value": "check",
             "others_value": "x"
-          }
-        },
-        {
-          "type": "table-row",
-          "settings": {
-            "feature_text": "Gut Health Blend",
-            "factor_form_value": "check",
-            "others_value": "x"
-          }
-        },
-        {
-          "type": "table-row",
-          "settings": {
-            "feature_text": "Adaptogens",
-            "factor_form_value": "check",
-            "others_value": "x"
-          }
-        },
-        {
-          "type": "table-row",
-          "settings": {
-            "feature_text": "B Vitamins",
-            "factor_form_value": "check",
-            "others_value": "check"
           }
         },
         {
           "type": "table-section-header",
           "settings": {
-            "title": "Quality Standards"
+            "title": "More reasons"
           }
         },
         {
           "type": "table-row",
           "settings": {
-            "feature_text": "3rd party tested",
+            "feature_text": "1 full serving of vegetables",
             "factor_form_value": "check",
             "others_value": "x"
           }
@@ -154,7 +133,7 @@
         {
           "type": "table-row",
           "settings": {
-            "feature_text": "No artificial sweeteners",
+            "feature_text": "No megadoses (<100% DV)",
             "factor_form_value": "check",
             "others_value": "x"
           }
@@ -162,15 +141,25 @@
         {
           "type": "table-row",
           "settings": {
-            "feature_text": "NSF Certified",
+            "feature_text": "Under $2 per serving",
             "factor_form_value": "check",
             "others_value": "x"
+          }
+        },
+        {
+          "type": "table-row",
+          "settings": {
+            "feature_text": "Single-serving packets",
+            "factor_form_value": "check",
+            "others_value": "check"
           }
         }
       ],
       "settings": {
         "heading": "Better Taste, Better Results",
         "description": "76% stick with Factor Form longer because of its award-winning taste.",
+        "product_image": "shopify://shop_images/image-2-dba42b2d.png",
+        "competitor_image": "shopify://shop_images/image-4-52e92b93.png",
         "footnote": "† In a 3rd-party blind taste test with 115 adults from the general population.",
         "padding_top": 40,
         "padding_bottom": 40
@@ -182,12 +171,12 @@
         "text_1": {
           "type": "text",
           "settings": {
-            "text": "Over 5,000 5-star reviews",
+            "text": "Grounded in Food Science",
             "type_preset": "custom",
             "font": "var(--font-body--family)",
             "font_size": "0.875rem",
             "line_height": "normal",
-            "letter_spacing": "normal",
+            "letter_spacing": "0.1em",
             "case": "uppercase",
             "wrap": "nowrap",
             "width": "fit-content"
@@ -196,12 +185,12 @@
         "text_2": {
           "type": "text",
           "settings": {
-            "text": "NSF Certified for Sport",
+            "text": "High Quality Ingredients",
             "type_preset": "custom",
             "font": "var(--font-body--family)",
             "font_size": "0.875rem",
             "line_height": "normal",
-            "letter_spacing": "normal",
+            "letter_spacing": "0.1em",
             "case": "uppercase",
             "wrap": "nowrap",
             "width": "fit-content"
@@ -210,19 +199,61 @@
         "text_3": {
           "type": "text",
           "settings": {
-            "text": "90-day money-back guarantee",
+            "text": "Flavorful Nutrition",
             "type_preset": "custom",
             "font": "var(--font-body--family)",
             "font_size": "0.875rem",
             "line_height": "normal",
-            "letter_spacing": "normal",
+            "letter_spacing": "0.1em",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "width": "fit-content"
+          }
+        },
+        "text_4": {
+          "type": "text",
+          "settings": {
+            "text": "Dietitian Approved",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "0.1em",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "width": "fit-content"
+          }
+        },
+        "text_5": {
+          "type": "text",
+          "settings": {
+            "text": "No Added Sugar",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "0.1em",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "width": "fit-content"
+          }
+        },
+        "text_6": {
+          "type": "text",
+          "settings": {
+            "text": "Keto Friendly",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "0.1em",
             "case": "uppercase",
             "wrap": "nowrap",
             "width": "fit-content"
           }
         }
       },
-      "block_order": ["text_1", "text_2", "text_3"],
+      "block_order": ["text_1", "text_2", "text_3", "text_4", "text_5", "text_6"],
       "settings": {
         "movement_direction": "normal",
         "color_scheme": "scheme-1",
@@ -237,6 +268,7 @@
         {
           "type": "dietitian-card",
           "settings": {
+            "image": "shopify://shop_images/silo-1-95e9417a.png",
             "quote": "\"A rigorous 'no list' of over 100 banned ingredients\"",
             "body": "Factor Form upholds strong nutrition and ingredient standards across all products. We ensure only high quality ingredients make it into our products",
             "author_name": "Kara Kash",
@@ -246,6 +278,7 @@
         {
           "type": "dietitian-card",
           "settings": {
+            "image": "shopify://shop_images/silo-1-b1e293cc.png",
             "quote": "\"One serving equals a whole serving of green leafy veggies\"",
             "body": "I love that the vitamin and mineral content is balanced; the daily value percentages aren't excessive",
             "author_name": "Carlie Williams",
@@ -255,6 +288,7 @@
         {
           "type": "dietitian-card",
           "settings": {
+            "image": "shopify://shop_images/silo-1-44fed773.png",
             "quote": "\"A good mix of B vitamins along with typical electrolytes\"",
             "body": "B Vitamins act as coenzymes when your body is metabolizing energy, so it's nice to have that in an electrolyte mix",
             "author_name": "Olivia Hamilton",
@@ -295,6 +329,7 @@
         }
       ],
       "settings": {
+        "image": "shopify://shop_images/daily-nouri-d37stewmyqy-unsplash-3-59e7958c.png",
         "heading": "Benefits on the go",
         "padding_top": 0,
         "padding_bottom": 40
@@ -307,28 +342,28 @@
           "type": "stat",
           "settings": {
             "value": "88%",
-            "description": "Noticed improved digestion within the first 30 days."
+            "description": "Supports a balanced and healthy digestive system."
           }
         },
         {
           "type": "stat",
           "settings": {
             "value": "76%",
-            "description": "Reported stronger immune response during seasonal changes."
+            "description": "Supports a balanced and healthy digestive system."
           }
         },
         {
           "type": "stat",
           "settings": {
             "value": "99%",
-            "description": "Loved getting an extra daily serving of vegetables."
+            "description": "loved getting an extra daily serving of vegetables"
           }
         },
         {
           "type": "stat",
           "settings": {
             "value": "75%",
-            "description": "Had more energy throughout the day."
+            "description": "Had more energy"
           }
         }
       ],
@@ -346,6 +381,7 @@
         {
           "type": "ingredient",
           "settings": {
+            "image": "shopify://shop_images/silo-1-43d51489.png",
             "title": "Greens and fruits blend",
             "description": "Leafy greens and superfood fruits help pack nutrients and a full serving of vegetables into your daily routine."
           }
@@ -353,6 +389,7 @@
         {
           "type": "ingredient",
           "settings": {
+            "image": "shopify://shop_images/silo-1-3974f34b.png",
             "title": "Gut health blend",
             "description": "Prebiotic fiber plus two strains of live probiotics promote a healthy gut and support digestive health.*"
           }
@@ -360,6 +397,7 @@
         {
           "type": "ingredient",
           "settings": {
+            "image": "shopify://shop_images/silo-1-3e42f80f.png",
             "title": "Adaptogen blend",
             "description": "Rhodiola, Lion's Mane, and Ashwagandha support cognitive function, better sleep, healthy aging, and reduce everyday stress.*"
           }
@@ -367,6 +405,7 @@
         {
           "type": "ingredient",
           "settings": {
+            "image": "shopify://shop_images/silo-1-6445605e.png",
             "title": "Energy blend",
             "description": "B vitamins, ginseng, and adaptogens naturally support energy without caffeine.*"
           }
@@ -478,13 +517,13 @@
             "faq_row_1": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "What is in Factor Form Daily Greens?"
+                "heading": "What supplements do you offer?"
               },
               "blocks": {
                 "text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Our Daily Greens formula contains a blend of organic greens, adaptogens, probiotics, and B vitamins designed to support your overall wellness.</p>",
+                    "text": "<p>At Factor Form, we offer high-quality, nutrient-dense supplements conveniently packaged to fuel your on-the-go lifestyle. Our lineup includes Daily Greens, Whey Protein in chocolate and vanilla flavors, and more.</p>",
                     "type_preset": "rte",
                     "font": "var(--font-body--family)",
                     "font_size": "",
@@ -507,13 +546,13 @@
             "faq_row_2": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "How do I use Daily Greens?"
+                "heading": "What if I don't like the product - can I get my money back?"
               },
               "blocks": {
                 "text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Simply mix one packet into 8-12oz of cold water or your favorite beverage. Enjoy once daily, preferably in the morning.</p>",
+                    "text": "<p>Yes! We offer a satisfaction guarantee. If you're not happy with your purchase, contact our support team for assistance with returns and refunds.</p>",
                     "type_preset": "rte",
                     "font": "var(--font-body--family)",
                     "font_size": "",
@@ -536,13 +575,13 @@
             "faq_row_3": {
               "type": "_accordion-row",
               "settings": {
-                "heading": "Is there a money-back guarantee?"
+                "heading": "How do I use Daily Greens?"
               },
               "blocks": {
                 "text": {
                   "type": "text",
                   "settings": {
-                    "text": "<p>Yes! We offer a 90-day money-back guarantee. If you're not satisfied with your purchase, contact us for a full refund.</p>",
+                    "text": "<p>Simply mix one packet into 8-12oz of cold water or your favorite beverage. Enjoy once daily, preferably in the morning.</p>",
                     "type_preset": "rte",
                     "font": "var(--font-body--family)",
                     "font_size": "",
