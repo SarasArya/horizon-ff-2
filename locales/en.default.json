@@ -357,5 +357,30 @@
       "default_title": "Default Title",
       "sticky_add_to_cart": "Quick add to cart bar"
     }
+  },
+  "sections": {
+    "pdp_buybox": {
+      "breadcrumb_home": "Home",
+      "select_size": "Select Size",
+      "select_frequency": "Select Frequency",
+      "subscribe_save": "Subscribe & Save",
+      "one_time": "One-time purchase",
+      "add_to_cart": "Add to Cart",
+      "supplement_facts": "Supplement Facts"
+    },
+    "pdp_customer_reviews": {
+      "write_review": "Write a Review",
+      "load_more": "Load More",
+      "helpful": "Is this Helpful?",
+      "sort_by": "Sort by :",
+      "verified": "Verified Purchase"
+    },
+    "pdp_comparison_table": {
+      "factor_form": "Factor Form",
+      "others": "Others"
+    },
+    "pdp_ingredients": {
+      "view_all": "VIEW ALL INGREDIENTS"
+    }
   }
 }

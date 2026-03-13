@@ -1,0 +1,540 @@
+{{ 'pdp-custom.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="pdp-customer-reviews-section"
+  style="--pdp-padding-top: {{ section.settings.padding_top }}px; --pdp-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="pdp-customer-reviews__inner">
+    {%- comment -%} Heading {%- endcomment -%}
+    {%- if section.settings.heading != blank -%}
+      <h2 class="pdp-heading-lg pdp-customer-reviews__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    {%- comment -%} Rating Overview {%- endcomment -%}
+    <div class="pdp-customer-reviews__overview">
+      <div class="pdp-customer-reviews__overview-top">
+        <div class="pdp-customer-reviews__overall-rating">
+          <span class="pdp-customer-reviews__rating-number">{{ section.settings.rating_value }}</span>
+          {%- if section.settings.total_reviews != blank -%}
+            <span class="pdp-body-sm">Based on {{ section.settings.total_reviews }} Reviews</span>
+          {%- endif -%}
+          <div class="pdp-customer-reviews__stars-display">
+            {%- assign rating_num = section.settings.rating_value | plus: 0 -%}
+            {% render 'pdp-star-rating', rating: rating_num, size: 14 %}
+          </div>
+        </div>
+
+        {%- comment -%} Rating Bars {%- endcomment -%}
+        <div class="pdp-customer-reviews__bars">
+          {%- for i in (1..5) -%}
+            {%- assign star_num = 6 | minus: i -%}
+            {%- case star_num -%}
+              {%- when 5 -%}{%- assign bar_pct = 95 -%}
+              {%- when 4 -%}{%- assign bar_pct = 77 -%}
+              {%- when 3 -%}{%- assign bar_pct = 21 -%}
+              {%- when 2 -%}{%- assign bar_pct = 7 -%}
+              {%- when 1 -%}{%- assign bar_pct = 6 -%}
+            {%- endcase -%}
+            <div class="pdp-customer-reviews__bar-row">
+              <span class="pdp-customer-reviews__bar-label">{{ star_num }}</span>
+              <div class="pdp-customer-reviews__bar-track">
+                <div class="pdp-customer-reviews__bar-fill" style="width: {{ bar_pct }}%;"></div>
+              </div>
+              <svg width="11" height="10" viewBox="0 0 18 16" fill="none" aria-hidden="true"><path d="M9 0L11.0206 5.88854H17.5595L12.2694 9.52291L14.29 15.4115L9 11.7771L3.70993 15.4115L5.73056 9.52291L0.440483 5.88854H6.97937L9 0Z" fill="#EABD0A"/></svg>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- if section.settings.show_write_review -%}
+        <button type="button" class="pdp-cta-secondary pdp-customer-reviews__write-btn">
+          {{ 'sections.pdp_customer_reviews.write_review' | t }}
+        </button>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Reviews List {%- endcomment -%}
+    <div class="pdp-customer-reviews__list-wrapper">
+      <div class="pdp-customer-reviews__list-header">
+        <span class="pdp-body-sm">{{ section.blocks.size }} Reviews</span>
+        <div class="pdp-customer-reviews__sort">
+          <span class="pdp-body-sm">{{ 'sections.pdp_customer_reviews.sort_by' | t }}</span>
+          <span class="pdp-customer-reviews__sort-value">Highest Rating</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="pdp-customer-reviews__list">
+        {%- for block in section.blocks -%}
+          <div class="pdp-customer-reviews__review" {{ block.shopify_attributes }}>
+            <div class="pdp-customer-reviews__review-top">
+              {% render 'pdp-star-rating', rating: block.settings.rating, size: 14 %}
+              {%- if block.settings.date != blank -%}
+                <span class="pdp-customer-reviews__review-date">{{ block.settings.date }}</span>
+              {%- endif -%}
+            </div>
+            <div class="pdp-customer-reviews__review-body">
+              {%- if block.settings.title != blank -%}
+                <h3 class="pdp-customer-reviews__review-title">{{ block.settings.title }}</h3>
+              {%- endif -%}
+              {%- if block.settings.body != blank -%}
+                <p class="pdp-customer-reviews__review-text">{{ block.settings.body }}</p>
+              {%- endif -%}
+            </div>
+            <div class="pdp-customer-reviews__review-footer">
+              <span class="pdp-customer-reviews__review-author">
+                {{ block.settings.author }}
+                {%- if block.settings.verified %} | {{ 'sections.pdp_customer_reviews.verified' | t }}{% endif -%}
+                {%- if block.settings.paid_review %} | Paid review†{% endif -%}
+              </span>
+              <div class="pdp-customer-reviews__review-helpful">
+                <span class="pdp-customer-reviews__helpful-label">{{ 'sections.pdp_customer_reviews.helpful' | t }}</span>
+                <div class="pdp-customer-reviews__helpful-actions">
+                  <button type="button" class="pdp-customer-reviews__helpful-btn" aria-label="Helpful">
+                    <svg width="19" height="18" viewBox="0 0 19 18" fill="none"><path d="M5.5 8V16M1.5 10V16H5.5M5.5 8L9 1L10.5 4.5H16.5L14.5 8H5.5Z" stroke="#1F1F1C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>{{ block.settings.helpful_up | default: 0 }}</span>
+                  </button>
+                  <button type="button" class="pdp-customer-reviews__helpful-btn" aria-label="Not helpful">
+                    <svg width="19" height="18" viewBox="0 0 19 18" fill="none"><path d="M13.5 10V2M17.5 8V2H13.5M13.5 10L10 17L8.5 13.5H2.5L4.5 10H13.5Z" stroke="#1F1F1C" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>{{ block.settings.helpful_down | default: 0 }}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <button type="button" class="pdp-cta-primary pdp-customer-reviews__load-more">
+        {{ 'sections.pdp_customer_reviews.load_more' | t }}
+      </button>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .pdp-customer-reviews-section {
+    background-color: #F1F1EA;
+    padding-block-start: var(--pdp-padding-top, 40px);
+    padding-block-end: var(--pdp-padding-bottom, 40px);
+  }
+
+  .pdp-customer-reviews__inner {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .pdp-customer-reviews__heading {
+    margin: 0;
+  }
+
+  /* Overview */
+  .pdp-customer-reviews__overview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .pdp-customer-reviews__overview-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .pdp-customer-reviews__overall-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .pdp-customer-reviews__rating-number {
+    font-family: 'Simplon Norm', var(--font-heading--family), sans-serif;
+    font-weight: 300;
+    font-size: 48px;
+    line-height: 56px;
+    color: #141414;
+    text-align: center;
+  }
+
+  .pdp-customer-reviews__stars-display {
+    display: flex;
+    justify-content: center;
+  }
+
+  .pdp-customer-reviews__bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    max-width: 356px;
+  }
+
+  .pdp-customer-reviews__bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pdp-customer-reviews__bar-label {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    color: #141414;
+    width: 10px;
+    text-align: end;
+  }
+
+  .pdp-customer-reviews__bar-track {
+    flex: 1;
+    height: 10px;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .pdp-customer-reviews__bar-fill {
+    height: 100%;
+    background-color: #141414;
+    border-radius: 8px;
+  }
+
+  .pdp-customer-reviews__write-btn {
+    width: 100%;
+    max-width: 356px;
+  }
+
+  /* Reviews List */
+  .pdp-customer-reviews__list-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pdp-customer-reviews__list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .pdp-customer-reviews__sort {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .pdp-customer-reviews__sort-value {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: #141414;
+  }
+
+  .pdp-customer-reviews__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pdp-customer-reviews__review {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-block: 16px;
+    border-block-end: 1px solid #D0D0BC;
+  }
+
+  .pdp-customer-reviews__review:first-child {
+    padding-block-start: 0;
+  }
+
+  .pdp-customer-reviews__review-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .pdp-customer-reviews__review-date {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    color: #1F1F1C;
+  }
+
+  .pdp-customer-reviews__review-body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pdp-customer-reviews__review-title {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: #141414;
+    margin: 0;
+  }
+
+  .pdp-customer-reviews__review-text {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: #141414;
+    margin: 0;
+  }
+
+  .pdp-customer-reviews__review-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pdp-customer-reviews__review-author {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    color: #1F1F1C;
+  }
+
+  .pdp-customer-reviews__review-helpful {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .pdp-customer-reviews__helpful-label {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    color: #656558;
+  }
+
+  .pdp-customer-reviews__helpful-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .pdp-customer-reviews__helpful-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    color: #1F1F1C;
+    min-height: 24px;
+    min-width: 24px;
+  }
+
+  .pdp-customer-reviews__helpful-btn:focus-visible {
+    outline: 2px solid #141414;
+    outline-offset: 2px;
+  }
+
+  .pdp-customer-reviews__load-more {
+    max-width: 358px;
+    align-self: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pdp-customer-reviews__inner {
+      padding-inline: 40px;
+    }
+
+    .pdp-customer-reviews__overview-top {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 40px;
+    }
+
+    .pdp-customer-reviews__bars {
+      max-width: none;
+      flex: 1;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.pdp_customer_reviews",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Customer Reviews"
+    },
+    {
+      "type": "text",
+      "id": "rating_value",
+      "label": "t:settings.pdp_rating_value",
+      "default": "4.5"
+    },
+    {
+      "type": "text",
+      "id": "total_reviews",
+      "label": "t:settings.pdp_total_reviews",
+      "default": "690"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_write_review",
+      "label": "t:settings.pdp_show_write_review",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "t:names.pdp_review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "t:settings.pdp_rating_value",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "t:settings.pdp_review_date"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:settings.heading"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "t:settings.pdp_review_body"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "t:settings.pdp_author_name"
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "t:settings.pdp_verified",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "paid_review",
+          "label": "t:settings.pdp_paid_review",
+          "default": true
+        },
+        {
+          "type": "number",
+          "id": "helpful_up",
+          "label": "t:settings.pdp_helpful_up",
+          "default": 4
+        },
+        {
+          "type": "number",
+          "id": "helpful_down",
+          "label": "t:settings.pdp_helpful_down",
+          "default": 0
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.pdp_customer_reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "date": "10/10/25",
+            "title": "Loved the taste",
+            "body": "I instantly loved it. I loved the convenience of one pack for all my greens and I loved the taste.",
+            "author": "Nicole B.",
+            "verified": true,
+            "paid_review": true,
+            "helpful_up": 4,
+            "helpful_down": 0
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "date": "10/10/25",
+            "title": "Helps stay focused",
+            "body": "I haven't missed a day yet. It's the first thing I do, and it just helps me stay focused throughout the day, it really helps me get over that hump and not have to worry about getting an extra cup of coffee.",
+            "author": "Nicole B.",
+            "verified": true,
+            "paid_review": true,
+            "helpful_up": 4,
+            "helpful_down": 0
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "date": "10/10/25",
+            "title": "Really great investment",
+            "body": "It's just an investment in your overall health; it's a really great investment and a great way to take care of your body.",
+            "author": "Nicole B.",
+            "verified": true,
+            "paid_review": true,
+            "helpful_up": 4,
+            "helpful_down": 0
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

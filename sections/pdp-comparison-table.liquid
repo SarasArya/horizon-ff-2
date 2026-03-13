@@ -1,0 +1,349 @@
+{{ 'pdp-custom.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="pdp-comparison-section"
+  style="--pdp-padding-top: {{ section.settings.padding_top }}px; --pdp-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="pdp-comparison__inner">
+    {%- comment -%} Heading {%- endcomment -%}
+    <div class="pdp-comparison__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="pdp-heading-lg">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <p class="pdp-body-md">{{ section.settings.description }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Table {%- endcomment -%}
+    <div class="pdp-comparison__table-wrapper">
+      <table class="pdp-comparison__table" aria-label="{{ section.settings.heading | escape }}">
+        <thead>
+          <tr>
+            <th scope="col" class="pdp-comparison__th-feature visually-hidden">Feature</th>
+            <th scope="col" class="pdp-comparison__th-brand">
+              {%- if section.settings.product_image != blank -%}
+                <div class="pdp-comparison__brand-image">
+                  <img
+                    src="{{ section.settings.product_image | image_url: width: 96 }}"
+                    alt="{{ 'sections.pdp_comparison_table.factor_form' | t }}"
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                  >
+                </div>
+              {%- endif -%}
+              <span>{{ 'sections.pdp_comparison_table.factor_form' | t }}</span>
+            </th>
+            <th scope="col" class="pdp-comparison__th-brand">
+              {%- if section.settings.competitor_image != blank -%}
+                <div class="pdp-comparison__brand-image">
+                  <img
+                    src="{{ section.settings.competitor_image | image_url: width: 96 }}"
+                    alt="{{ 'sections.pdp_comparison_table.others' | t }}"
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                  >
+                </div>
+              {%- endif -%}
+              <span>{{ 'sections.pdp_comparison_table.others' | t }}</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'table-section-header' -%}
+              <tr class="pdp-comparison__section-row" {{ block.shopify_attributes }}>
+                <td colspan="3" class="pdp-comparison__section-title">{{ block.settings.title }}</td>
+              </tr>
+            {%- elsif block.type == 'table-row' -%}
+              <tr class="pdp-comparison__row" {{ block.shopify_attributes }}>
+                <td class="pdp-comparison__feature">{{ block.settings.feature_text }}</td>
+                <td class="pdp-comparison__value">
+                  {%- case block.settings.factor_form_value -%}
+                    {%- when 'check' -%}
+                      <svg class="pdp-icon-check" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-label="Yes"><path d="M20 6L9 17L4 12" stroke="#2A523F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {%- when 'x' -%}
+                      <svg class="pdp-icon-x" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-label="No"><path d="M18 6L6 18M6 6L18 18" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {%- when 'na' -%}
+                      <span aria-label="Not applicable">—</span>
+                  {%- endcase -%}
+                </td>
+                <td class="pdp-comparison__value">
+                  {%- case block.settings.others_value -%}
+                    {%- when 'check' -%}
+                      <svg class="pdp-icon-check" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-label="Yes"><path d="M20 6L9 17L4 12" stroke="#2A523F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {%- when 'x' -%}
+                      <svg class="pdp-icon-x" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-label="No"><path d="M18 6L6 18M6 6L18 18" stroke="#999" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    {%- when 'na' -%}
+                      <span aria-label="Not applicable">—</span>
+                  {%- endcase -%}
+                </td>
+              </tr>
+            {%- endif -%}
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+
+    {%- if section.settings.footnote != blank -%}
+      <p class="pdp-footnote pdp-comparison__footnote">{{ section.settings.footnote }}</p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .pdp-comparison-section {
+    background-color: #F1F1EA;
+    padding-block-start: var(--pdp-padding-top, 40px);
+    padding-block-end: var(--pdp-padding-bottom, 40px);
+  }
+
+  .pdp-comparison__inner {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .pdp-comparison__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pdp-comparison__table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .pdp-comparison__table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .pdp-comparison__th-feature {
+    width: 50%;
+  }
+
+  .pdp-comparison__th-brand {
+    width: 25%;
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    color: #141414;
+    text-align: center;
+    padding-block: 8px;
+    vertical-align: bottom;
+  }
+
+  .pdp-comparison__brand-image {
+    display: flex;
+    justify-content: center;
+    margin-block-end: 8px;
+  }
+
+  .pdp-comparison__brand-image img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+  }
+
+  .pdp-comparison__section-row {
+    background: transparent;
+  }
+
+  .pdp-comparison__section-title {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: #141414;
+    padding-block: 12px 8px;
+  }
+
+  .pdp-comparison__row {
+    border-block-end: 1px solid #D0D0BC;
+  }
+
+  .pdp-comparison__feature {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: #141414;
+    padding-block: 10px;
+    padding-inline-end: 16px;
+  }
+
+  .pdp-comparison__value {
+    text-align: center;
+    padding-block: 10px;
+    vertical-align: middle;
+  }
+
+  .pdp-comparison__footnote {
+    text-align: start;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pdp-comparison__inner {
+      padding-inline: 40px;
+    }
+
+    .pdp-comparison__table {
+      max-width: 700px;
+      margin-inline: auto;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.pdp_comparison_table",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Better Taste, Better Results"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "t:settings.pdp_description",
+      "default": "76% stick with Factor Form longer because of its award-winning taste."
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "t:settings.pdp_product_image"
+    },
+    {
+      "type": "image_picker",
+      "id": "competitor_image",
+      "label": "t:settings.pdp_competitor_image"
+    },
+    {
+      "type": "textarea",
+      "id": "footnote",
+      "label": "t:settings.pdp_footnote",
+      "default": "† In a 3rd-party blind taste test with 115 adults from the general population."
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "table-section-header",
+      "name": "t:names.pdp_table_section_header",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:settings.heading"
+        }
+      ]
+    },
+    {
+      "type": "table-row",
+      "name": "t:names.pdp_table_row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "feature_text",
+          "label": "t:settings.pdp_feature_text"
+        },
+        {
+          "type": "select",
+          "id": "factor_form_value",
+          "label": "Factor Form",
+          "options": [
+            { "value": "check", "label": "Check" },
+            { "value": "x", "label": "X" },
+            { "value": "na", "label": "N/A" }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "select",
+          "id": "others_value",
+          "label": "Others",
+          "options": [
+            { "value": "check", "label": "Check" },
+            { "value": "x", "label": "X" },
+            { "value": "na", "label": "N/A" }
+          ],
+          "default": "x"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.pdp_comparison_table",
+      "blocks": [
+        {
+          "type": "table-section-header",
+          "settings": { "title": "Taste Comparison" }
+        },
+        {
+          "type": "table-row",
+          "settings": { "feature_text": "#1 in taste, texture & aroma", "factor_form_value": "check", "others_value": "x" }
+        },
+        {
+          "type": "table-section-header",
+          "settings": { "title": "More reasons" }
+        },
+        {
+          "type": "table-row",
+          "settings": { "feature_text": "1 full serving of vegetables", "factor_form_value": "check", "others_value": "x" }
+        },
+        {
+          "type": "table-row",
+          "settings": { "feature_text": "No megadoses (<100% DV)", "factor_form_value": "check", "others_value": "x" }
+        },
+        {
+          "type": "table-row",
+          "settings": { "feature_text": "Under $2 per serving", "factor_form_value": "check", "others_value": "x" }
+        },
+        {
+          "type": "table-row",
+          "settings": { "feature_text": "Single-serving packets", "factor_form_value": "check", "others_value": "check" }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

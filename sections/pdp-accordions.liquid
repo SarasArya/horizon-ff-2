@@ -1,0 +1,242 @@
+{{ 'pdp-custom.css' | asset_url | stylesheet_tag }}
+
+{%- assign product = product | default: closest.product -%}
+
+<div
+  class="pdp-accordions-section"
+  id="pdp-accordions"
+  style="--pdp-padding-top: {{ section.settings.padding_top }}px; --pdp-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="pdp-accordions__inner">
+    {%- for block in section.blocks -%}
+      <details
+        class="pdp-accordions__item"
+        {{ block.shopify_attributes }}
+        {% if block.settings.default_open and forloop.first %}open{% endif %}
+      >
+        <summary class="pdp-accordions__trigger">
+          <span class="pdp-accordions__title">{{ block.settings.title }}</span>
+          <span class="pdp-accordions__icon" aria-hidden="true">
+            <svg class="pdp-accordions__icon-down" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 9L12 15L18 9" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <svg class="pdp-accordions__icon-up" width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M18 15L12 9L6 15" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </summary>
+        <div class="pdp-accordions__content">
+          {%- case block.settings.content_source -%}
+            {%- when 'product_description' -%}
+              {%- if product.description != blank -%}
+                <div class="pdp-accordions__content-text rte">{{ product.description }}</div>
+              {%- endif -%}
+            {%- when 'metafield' -%}
+              {%- if block.settings.metafield_namespace != blank and block.settings.metafield_key != blank -%}
+                {%- assign mf_value = product.metafields[block.settings.metafield_namespace][block.settings.metafield_key].value -%}
+                {%- if mf_value != blank -%}
+                  <div class="pdp-accordions__content-text rte">{{ mf_value }}</div>
+                {%- endif -%}
+              {%- endif -%}
+            {%- when 'custom' -%}
+              {%- if block.settings.custom_content != blank -%}
+                <div class="pdp-accordions__content-text rte">{{ block.settings.custom_content }}</div>
+              {%- endif -%}
+          {%- endcase -%}
+        </div>
+      </details>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .pdp-accordions-section {
+    padding-block-start: var(--pdp-padding-top, 16px);
+    padding-block-end: var(--pdp-padding-bottom, 16px);
+  }
+
+  .pdp-accordions__inner {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .pdp-accordions__item {
+    border-block-end: 1px solid #D0D0BC;
+    padding-block-end: 16px;
+  }
+
+  .pdp-accordions__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+    list-style: none;
+    padding: 0;
+    min-height: 28px;
+  }
+
+  .pdp-accordions__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .pdp-accordions__trigger:focus-visible {
+    outline: 2px solid #141414;
+    outline-offset: 2px;
+  }
+
+  .pdp-accordions__title {
+    font-family: 'Simplon Norm', var(--font-heading--family), sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 28px;
+    color: #141414;
+  }
+
+  .pdp-accordions__icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  .pdp-accordions__icon-up {
+    display: none;
+  }
+
+  details[open] .pdp-accordions__icon-down {
+    display: none;
+  }
+
+  details[open] .pdp-accordions__icon-up {
+    display: block;
+  }
+
+  .pdp-accordions__content {
+    padding-block-start: 12px;
+  }
+
+  .pdp-accordions__content-text {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    color: #141414;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pdp-accordions__inner {
+      padding-inline: 40px;
+      max-width: 800px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.pdp_accordions",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "accordion-row",
+      "name": "t:names.pdp_accordion_row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:settings.heading",
+          "default": "Description"
+        },
+        {
+          "type": "select",
+          "id": "content_source",
+          "label": "t:settings.pdp_content_source",
+          "options": [
+            { "value": "custom", "label": "Custom" },
+            { "value": "product_description", "label": "Product description" },
+            { "value": "metafield", "label": "Metafield" }
+          ],
+          "default": "custom"
+        },
+        {
+          "type": "richtext",
+          "id": "custom_content",
+          "label": "t:settings.content"
+        },
+        {
+          "type": "text",
+          "id": "metafield_namespace",
+          "label": "t:settings.pdp_metafield_namespace"
+        },
+        {
+          "type": "text",
+          "id": "metafield_key",
+          "label": "t:settings.pdp_metafield_key"
+        },
+        {
+          "type": "checkbox",
+          "id": "default_open",
+          "label": "t:settings.pdp_default_open",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.pdp_accordions",
+      "blocks": [
+        {
+          "type": "accordion-row",
+          "settings": {
+            "title": "Description",
+            "content_source": "product_description",
+            "default_open": true
+          }
+        },
+        {
+          "type": "accordion-row",
+          "settings": {
+            "title": "Ingredients",
+            "content_source": "metafield"
+          }
+        },
+        {
+          "type": "accordion-row",
+          "settings": {
+            "title": "How to use",
+            "content_source": "metafield"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,347 @@
+{{ 'pdp-custom.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="pdp-reviews-carousel-section"
+  style="
+    --pdp-padding-top: {{ section.settings.padding_top }}px;
+    --pdp-padding-bottom: {{ section.settings.padding_bottom }}px;
+    background-color: #141414;
+  "
+>
+  <div class="pdp-reviews-carousel__inner">
+    {%- comment -%} Stars + Heading {%- endcomment -%}
+    <div class="pdp-reviews-carousel__header">
+      <div class="pdp-reviews-carousel__stars">
+        {% render 'pdp-star-rating', rating: 5, size: 18, color: '#EABD0A' %}
+      </div>
+      {%- if section.settings.heading != blank -%}
+        <h2 class="pdp-reviews-carousel__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Reviews Carousel {%- endcomment -%}
+    <div class="pdp-reviews-carousel__track">
+      {%- for block in section.blocks -%}
+        <div class="pdp-reviews-carousel__item" {{ block.shopify_attributes }}>
+          {%- comment -%} Avatar {%- endcomment -%}
+          <div class="pdp-reviews-carousel__avatar{% if forloop.first %} pdp-reviews-carousel__avatar--large{% endif %}">
+            {%- if block.settings.avatar != blank -%}
+              <img
+                src="{{ block.settings.avatar | image_url: width: 192 }}"
+                alt="{{ block.settings.author | escape }}"
+                width="{% if forloop.first %}96{% else %}64{% endif %}"
+                height="{% if forloop.first %}96{% else %}64{% endif %}"
+                loading="lazy"
+              >
+            {%- else -%}
+              <div class="pdp-reviews-carousel__avatar-placeholder"></div>
+            {%- endif -%}
+            {%- if block.settings.has_video -%}
+              <div class="pdp-reviews-carousel__play-btn" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><polygon points="3,1 10,6 3,11" fill="#FFFFFF"/></svg>
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- comment -%} Quote + Author {%- endcomment -%}
+          <div class="pdp-reviews-carousel__text">
+            {%- if block.settings.quote != blank -%}
+              <p class="pdp-reviews-carousel__quote">{{ block.settings.quote }}</p>
+            {%- endif -%}
+            <div class="pdp-reviews-carousel__divider" aria-hidden="true"></div>
+            {%- if block.settings.author != blank -%}
+              <p class="pdp-reviews-carousel__author">{{ block.settings.author }}</p>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- comment -%} Dots {%- endcomment -%}
+    {%- if section.blocks.size > 1 -%}
+      <div class="pdp-reviews-carousel__dots" aria-hidden="true">
+        {%- for block in section.blocks -%}
+          <span class="pdp-reviews-carousel__dot{% if forloop.first %} pdp-reviews-carousel__dot--active{% endif %}"></span>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .pdp-reviews-carousel-section {
+    padding-block-start: var(--pdp-padding-top, 40px);
+    padding-block-end: var(--pdp-padding-bottom, 40px);
+    overflow: hidden;
+  }
+
+  .pdp-reviews-carousel__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  .pdp-reviews-carousel__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding-block: 24px 16px;
+    padding-inline: 16px;
+  }
+
+  .pdp-reviews-carousel__heading {
+    font-family: 'Simplon Norm', var(--font-heading--family), sans-serif;
+    font-weight: 300;
+    font-size: 24px;
+    line-height: 32px;
+    color: #FFFFFF;
+    text-align: center;
+    margin: 0;
+    max-width: 358px;
+  }
+
+  .pdp-reviews-carousel__track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-inline: 16px;
+    width: 100%;
+  }
+
+  .pdp-reviews-carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pdp-reviews-carousel__item {
+    flex-shrink: 0;
+    width: calc(100vw - 32px);
+    max-width: 358px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    scroll-snap-align: center;
+  }
+
+  .pdp-reviews-carousel__avatar {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #D9D9D9;
+  }
+
+  .pdp-reviews-carousel__avatar--large {
+    width: 96px;
+    height: 96px;
+  }
+
+  .pdp-reviews-carousel__avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pdp-reviews-carousel__avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: #D9D9D9;
+  }
+
+  .pdp-reviews-carousel__play-btn {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pdp-reviews-carousel__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .pdp-reviews-carousel__quote {
+    font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 24px;
+    color: #FFFFFF;
+    text-align: center;
+    margin: 0;
+  }
+
+  .pdp-reviews-carousel__divider {
+    width: 32px;
+    height: 1px;
+    background-color: #B5B5A0;
+  }
+
+  .pdp-reviews-carousel__author {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    color: #B5B5A0;
+    text-align: center;
+    margin: 0;
+  }
+
+  .pdp-reviews-carousel__dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 24px;
+  }
+
+  .pdp-reviews-carousel__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #80806F;
+  }
+
+  .pdp-reviews-carousel__dot--active {
+    width: 24px;
+    height: 8px;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pdp-reviews-carousel__track {
+      padding-inline: 40px;
+      justify-content: center;
+    }
+
+    .pdp-reviews-carousel__item {
+      width: 300px;
+    }
+
+    .pdp-reviews-carousel__heading {
+      font-size: 32px;
+      line-height: 40px;
+      max-width: 500px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.pdp_reviews_carousel",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Over 5,000 5-star reviews on Trustpilot"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "t:names.pdp_review",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "t:settings.image"
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "t:settings.pdp_quote"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "t:settings.pdp_author_name"
+        },
+        {
+          "type": "checkbox",
+          "id": "has_video",
+          "label": "t:settings.pdp_has_video",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.pdp_reviews_carousel",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "quote": "\"The taste is a lot better than the greens powder I'm usually taking\"",
+            "author": "Nicole B.  |  Paid review†",
+            "has_video": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "\"It's delivered right to your door, for a very fair price, so I highly recommend it\"",
+            "author": "Brian L.  |  Paid review†"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "\"I feel like I have more energy and ability to focus\"",
+            "author": "Omni P.  |  Paid review†"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "\"The ritual of having it first thing in the morning has been a positive\"",
+            "author": "Zack S. | Paid review†"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

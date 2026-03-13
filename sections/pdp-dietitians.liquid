@@ -1,0 +1,309 @@
+{{ 'pdp-custom.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="pdp-dietitians-section"
+  style="--pdp-padding-top: {{ section.settings.padding_top }}px; --pdp-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="pdp-dietitians__inner">
+    {%- comment -%} Heading {%- endcomment -%}
+    <div class="pdp-dietitians__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="pdp-heading-lg pdp-dietitians__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <p class="pdp-body-md pdp-dietitians__description">{{ section.settings.description }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Cards Carousel {%- endcomment -%}
+    <div class="pdp-dietitians__carousel pdp-scroll-container">
+      {%- for block in section.blocks -%}
+        <div class="pdp-dietitians__card" {{ block.shopify_attributes }}>
+          <div class="pdp-dietitians__card-image">
+            {%- if block.settings.image != blank -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 544 }}"
+                alt="{{ block.settings.author_name | escape }}"
+                width="272"
+                height="272"
+                loading="lazy"
+              >
+            {%- else -%}
+              {{ 'image' | placeholder_svg_tag: 'pdp-dietitians__placeholder' }}
+            {%- endif -%}
+          </div>
+          <div class="pdp-dietitians__card-content">
+            <div class="pdp-dietitians__card-review">
+              {%- if block.settings.quote != blank -%}
+                <p class="pdp-dietitians__card-quote">{{ block.settings.quote }}</p>
+              {%- endif -%}
+              {%- if block.settings.body != blank -%}
+                <p class="pdp-dietitians__card-body">{{ block.settings.body }}</p>
+              {%- endif -%}
+            </div>
+            <div class="pdp-dietitians__card-author">
+              {%- if block.settings.author_name != blank -%}
+                <span class="pdp-dietitians__card-name">{{ block.settings.author_name }}</span>
+              {%- endif -%}
+              {%- if block.settings.author_title != blank -%}
+                <span class="pdp-dietitians__card-title">{{ block.settings.author_title }}</span>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .pdp-dietitians-section {
+    background-color: #F1F1EA;
+    padding-block-start: var(--pdp-padding-top, 40px);
+    padding-block-end: var(--pdp-padding-bottom, 40px);
+    overflow: hidden;
+  }
+
+  .pdp-dietitians__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .pdp-dietitians__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-inline: 16px;
+    text-align: center;
+  }
+
+  .pdp-dietitians__heading {
+    text-align: center;
+  }
+
+  .pdp-dietitians__description {
+    text-align: center;
+    max-width: 500px;
+  }
+
+  .pdp-dietitians__carousel {
+    gap: 16px;
+    padding-inline: 16px;
+  }
+
+  .pdp-dietitians__card {
+    width: 272px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .pdp-dietitians__card-image {
+    width: 272px;
+    height: 272px;
+    background-color: #F1F1EA;
+    overflow: hidden;
+  }
+
+  .pdp-dietitians__card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pdp-dietitians__placeholder {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pdp-dietitians__card-content {
+    background-color: #FFFFFF;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: space-between;
+    min-height: 242px;
+  }
+
+  .pdp-dietitians__card-review {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pdp-dietitians__card-quote {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: #141414;
+    margin: 0;
+  }
+
+  .pdp-dietitians__card-body {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    color: #141414;
+    margin: 0;
+  }
+
+  .pdp-dietitians__card-author {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pdp-dietitians__card-name {
+    font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: #141414;
+  }
+
+  .pdp-dietitians__card-title {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    color: #141414;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pdp-dietitians__carousel {
+      padding-inline: 40px;
+      justify-content: center;
+    }
+
+    .pdp-dietitians__card {
+      width: 320px;
+    }
+
+    .pdp-dietitians__card-image {
+      width: 320px;
+      height: 320px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.pdp_dietitians",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Backed by Dietitians"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "t:settings.pdp_description",
+      "default": "Formulated with guidance from Factor's in-house dietitians to help you meet your wellness goals with confidence"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "dietitian-card",
+      "name": "t:names.pdp_dietitian_card",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:settings.image"
+        },
+        {
+          "type": "text",
+          "id": "quote",
+          "label": "t:settings.pdp_quote"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "t:settings.pdp_body_text"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "t:settings.pdp_author_name"
+        },
+        {
+          "type": "text",
+          "id": "author_title",
+          "label": "t:settings.pdp_author_title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.pdp_dietitians",
+      "blocks": [
+        {
+          "type": "dietitian-card",
+          "settings": {
+            "quote": "\"A rigorous 'no list' of over 100 banned ingredients\"",
+            "body": "Factor Form upholds strong nutrition and ingredient standards across all products. We ensure only high quality ingredients make it into our products",
+            "author_name": "Kara Kash",
+            "author_title": "Research & Development"
+          }
+        },
+        {
+          "type": "dietitian-card",
+          "settings": {
+            "quote": "\"One serving equals a whole serving of green leafy veggies\"",
+            "body": "I love that the vitamin and mineral content is balanced; the daily value percentages aren't excessive",
+            "author_name": "Carlie Williams",
+            "author_title": "Dietitian + Personal Trainer"
+          }
+        },
+        {
+          "type": "dietitian-card",
+          "settings": {
+            "quote": "\"A good mix of B vitamins along with typical electrolytes\"",
+            "body": "B Vitamins act as coenzymes when your body is metabolizing energy, so it's nice to have that in an electrolyte mix",
+            "author_name": "Olivia Hamilton",
+            "author_title": "Dietitian + Personal Trainer"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

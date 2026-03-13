@@ -1,0 +1,304 @@
+/* ==========================================================================
+   PDP Custom Shared Styles
+   Shared styles for custom PDP sections
+   ========================================================================== */
+
+/* Breadcrumb */
+.pdp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 16px;
+}
+
+.pdp-breadcrumb__link {
+  font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: #141414;
+  text-decoration: none;
+}
+
+.pdp-breadcrumb__separator {
+  font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: #141414;
+}
+
+/* Badge */
+.pdp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pdp-badge--dark {
+  background-color: #141414;
+  color: #FFFFFF;
+}
+
+.pdp-badge--white {
+  background-color: #FFFFFF;
+  color: #141414;
+}
+
+.pdp-badge--red {
+  background-color: #EC0606;
+  color: #FFFFFF;
+}
+
+/* Tag */
+.pdp-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  background-color: #F5FAF6;
+  font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: #2A523F;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Star Rating (base) */
+.pdp-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pdp-stars__icon {
+  flex-shrink: 0;
+}
+
+/* USP Row */
+.pdp-usp-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.pdp-usp-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: #141414;
+}
+
+.pdp-usp-item svg {
+  flex-shrink: 0;
+}
+
+/* Shared Typography */
+.pdp-heading-lg {
+  font-family: 'Simplon Norm', var(--font-heading--family), sans-serif;
+  font-weight: 300;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: 0;
+  color: #141414;
+}
+
+.pdp-heading-xl {
+  font-family: 'Simplon Norm', var(--font-heading--family), sans-serif;
+  font-weight: 300;
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: 0;
+}
+
+.pdp-body-md {
+  font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #141414;
+}
+
+.pdp-body-sm {
+  font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  color: #141414;
+}
+
+.pdp-body-xs {
+  font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: #141414;
+}
+
+.pdp-label-sm {
+  font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.pdp-footnote {
+  font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 16px;
+  color: #141414;
+}
+
+/* CTA Buttons */
+.pdp-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 24px;
+  border-radius: 24px;
+  background-color: #141414;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  min-height: 40px;
+  width: 100%;
+}
+
+.pdp-cta-primary:hover {
+  opacity: 0.85;
+}
+
+.pdp-cta-primary:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 2px;
+}
+
+.pdp-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 24px;
+  border-radius: 32px;
+  background-color: transparent;
+  color: #141414;
+  border: 1px solid #141414;
+  font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  min-height: 40px;
+}
+
+.pdp-cta-secondary:hover {
+  background-color: rgba(20, 20, 20, 0.05);
+}
+
+.pdp-cta-secondary:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 2px;
+}
+
+.pdp-cta-compact {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 24px;
+  background-color: #141414;
+  color: #FFFFFF;
+  border: none;
+  font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  min-height: 24px;
+}
+
+.pdp-cta-compact:hover {
+  opacity: 0.85;
+}
+
+.pdp-cta-compact:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 2px;
+}
+
+/* Check and X icons for comparison table */
+.pdp-icon-check {
+  color: #2A523F;
+}
+
+.pdp-icon-x {
+  color: #999;
+}
+
+/* Horizontal Scroll Container */
+.pdp-scroll-container {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.pdp-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.pdp-scroll-container > * {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* Section Container */
+.pdp-section {
+  width: 100%;
+}
+
+.pdp-section__inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media screen and (min-width: 750px) {
+  .pdp-section__inner {
+    padding-inline: 40px;
+  }
+
+  .pdp-heading-lg {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}

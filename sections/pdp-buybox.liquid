@@ -1,0 +1,775 @@
+{{ 'pdp-custom.css' | asset_url | stylesheet_tag }}
+
+{%- assign product = product | default: section.settings.product | default: closest.product -%}
+
+{%- if product != blank -%}
+  <div class="pdp-buybox-section" style="--pdp-padding-top: {{ section.settings.padding_top }}px; --pdp-padding-bottom: {{ section.settings.padding_bottom }}px;">
+    {%- comment -%} Breadcrumb {%- endcomment -%}
+    <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
+      <a href="/" class="pdp-breadcrumb__link">{{ 'sections.pdp_buybox.breadcrumb_home' | t }}</a>
+      <span class="pdp-breadcrumb__separator">/</span>
+      {%- if product.collections.size > 0 -%}
+        {%- assign main_collection = product.collections.first -%}
+        <a href="{{ main_collection.url }}" class="pdp-breadcrumb__link">{{ main_collection.title }}</a>
+        <span class="pdp-breadcrumb__separator">/</span>
+      {%- endif -%}
+      <span class="pdp-breadcrumb__link" aria-current="page">{{ product.title }}</span>
+    </nav>
+
+    <div class="pdp-buybox__layout">
+      {%- comment -%} Media Gallery {%- endcomment -%}
+      <div class="pdp-buybox__media">
+        <div class="pdp-buybox__gallery">
+          <div class="pdp-buybox__main-image-wrapper">
+            {%- if product.featured_media -%}
+              <img
+                src="{{ product.featured_media | image_url: width: 800 }}"
+                alt="{{ product.featured_media.alt | escape }}"
+                width="{{ product.featured_media.width }}"
+                height="{{ product.featured_media.height }}"
+                loading="eager"
+                class="pdp-buybox__main-image"
+                id="pdp-main-image"
+              >
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'pdp-buybox__main-image pdp-buybox__main-image--placeholder' }}
+            {%- endif -%}
+
+            {%- if section.settings.badge_text != blank -%}
+              <span class="pdp-badge pdp-badge--dark pdp-buybox__image-badge">
+                {{ section.settings.badge_text }}
+              </span>
+            {%- endif -%}
+          </div>
+
+          {%- if product.media.size > 1 -%}
+            <div class="pdp-buybox__thumbnails">
+              {%- for media in product.media limit: 7 -%}
+                <button
+                  class="pdp-buybox__thumbnail{% if forloop.first %} pdp-buybox__thumbnail--active{% endif %}"
+                  data-media-id="{{ media.id }}"
+                  aria-label="View image {{ forloop.index }}"
+                  type="button"
+                >
+                  <img
+                    src="{{ media | image_url: width: 128 }}"
+                    alt="{{ media.alt | escape }}"
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                  >
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} Product Details {%- endcomment -%}
+      <div class="pdp-buybox__details">
+        {%- comment -%} Green Hero Area {%- endcomment -%}
+        <div class="pdp-buybox__hero">
+          {%- comment -%} Badges {%- endcomment -%}
+          <div class="pdp-buybox__badges">
+            {%- if section.settings.show_new_badge -%}
+              <span class="pdp-badge pdp-badge--white">NEW</span>
+            {%- endif -%}
+            {%- if product.compare_at_price > product.price -%}
+              {%- assign save_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+              <span class="pdp-badge pdp-badge--red">SAVE {{ save_pct }}%</span>
+            {%- endif -%}
+          </div>
+
+          {%- comment -%} Title {%- endcomment -%}
+          <h1 class="pdp-buybox__title">{{ product.title }}</h1>
+
+          {%- comment -%} Rating + Price Row {%- endcomment -%}
+          <div class="pdp-buybox__rating-price">
+            <div class="pdp-buybox__rating">
+              {% render 'pdp-star-rating', rating: 4.5, size: 10 %}
+              <span class="pdp-buybox__rating-text">4.5 (690)</span>
+            </div>
+            <div class="pdp-buybox__price">
+              <span class="pdp-buybox__price-sale">{{ product.price | money }}</span>
+              {%- if product.compare_at_price > product.price -%}
+                <s class="pdp-buybox__price-compare">{{ product.compare_at_price | money }}</s>
+              {%- endif -%}
+            </div>
+          </div>
+
+          {%- comment -%} Tags {%- endcomment -%}
+          {%- if section.settings.tags != blank -%}
+            {%- assign tag_list = section.settings.tags | split: ',' -%}
+            <div class="pdp-buybox__tags">
+              {%- for tag_item in tag_list -%}
+                <span class="pdp-tag">{{ tag_item | strip }}</span>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} Description {%- endcomment -%}
+          <div class="pdp-buybox__description">
+            {%- if product.description != blank -%}
+              <div class="pdp-buybox__description-text">
+                {{ product.description | truncate: 200 }}
+              </div>
+            {%- endif -%}
+            <a href="#pdp-accordions" class="pdp-buybox__supplement-link">{{ 'sections.pdp_buybox.supplement_facts' | t | default: 'Supplement Facts' }}</a>
+          </div>
+        </div>
+
+        {%- comment -%} Size Selector {%- endcomment -%}
+        {%- if product.variants.size > 1 -%}
+          <div class="pdp-buybox__size-selector">
+            <div class="pdp-buybox__selector-label">
+              <span class="pdp-buybox__selector-label-text">{{ 'sections.pdp_buybox.select_size' | t }}:</span>
+              <span class="pdp-buybox__selector-label-value" id="pdp-selected-size">{{ product.selected_or_first_available_variant.title }}</span>
+            </div>
+            <div class="pdp-buybox__size-options">
+              {%- for variant in product.variants -%}
+                <button
+                  type="button"
+                  class="pdp-buybox__size-option{% if variant == product.selected_or_first_available_variant %} pdp-buybox__size-option--selected{% endif %}{% unless variant.available %} pdp-buybox__size-option--unavailable{% endunless %}"
+                  data-variant-id="{{ variant.id }}"
+                  {% unless variant.available %}disabled{% endunless %}
+                  aria-label="{{ variant.title }}{% unless variant.available %} - Sold out{% endunless %}"
+                >
+                  <div class="pdp-buybox__size-option-content">
+                    <span class="pdp-buybox__size-option-title">{{ variant.title }}</span>
+                    <span class="pdp-buybox__size-option-price">{{ variant.price | money }}</span>
+                    {%- if variant.compare_at_price > variant.price -%}
+                      <s class="pdp-buybox__size-option-compare">{{ variant.compare_at_price | money }}</s>
+                    {%- endif -%}
+                  </div>
+                </button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} Selling Plan / Frequency Selector {%- endcomment -%}
+        {%- assign current_variant = product.selected_or_first_available_variant -%}
+        {%- if product.selling_plan_groups.size > 0 and section.settings.enable_selling_plans -%}
+          {%- assign selling_plan_group = product.selling_plan_groups.first -%}
+          <div class="pdp-buybox__frequency">
+            <div class="pdp-buybox__selector-label">
+              <span class="pdp-buybox__selector-label-text">{{ 'sections.pdp_buybox.select_frequency' | t }}:</span>
+            </div>
+            <div class="pdp-buybox__frequency-options">
+              {%- for selling_plan in selling_plan_group.selling_plans -%}
+                <label class="pdp-buybox__frequency-option{% if forloop.first %} pdp-buybox__frequency-option--selected{% endif %}">
+                  <input
+                    type="radio"
+                    name="selling_plan"
+                    value="{{ selling_plan.id }}"
+                    {% if forloop.first %}checked{% endif %}
+                    class="pdp-buybox__frequency-radio visually-hidden"
+                  >
+                  <div class="pdp-buybox__frequency-content">
+                    <div class="pdp-buybox__frequency-info">
+                      <span class="pdp-buybox__frequency-name">{{ selling_plan.name }}</span>
+                      {%- if selling_plan.price_adjustments.size > 0 -%}
+                        {%- assign adjustment = selling_plan.price_adjustments.first -%}
+                        {%- if adjustment.value > 0 -%}
+                          <span class="pdp-badge pdp-badge--red">Save {{ adjustment.value }}%</span>
+                        {%- endif -%}
+                      {%- endif -%}
+                    </div>
+                    <span class="pdp-buybox__frequency-price">
+                      {%- assign sp_allocation = current_variant.selling_plan_allocations | where: 'selling_plan_id', selling_plan.id | first -%}
+                      {%- if sp_allocation -%}
+                        {{ sp_allocation.per_delivery_price | money }}
+                      {%- else -%}
+                        {{ current_variant.price | money }}
+                      {%- endif -%}
+                    </span>
+                  </div>
+                </label>
+              {%- endfor -%}
+
+              {%- comment -%} One-time purchase option {%- endcomment -%}
+              <label class="pdp-buybox__frequency-option">
+                <input
+                  type="radio"
+                  name="selling_plan"
+                  value=""
+                  class="pdp-buybox__frequency-radio visually-hidden"
+                >
+                <div class="pdp-buybox__frequency-content">
+                  <span class="pdp-buybox__frequency-name">{{ 'sections.pdp_buybox.one_time' | t }}</span>
+                  <span class="pdp-buybox__frequency-price">{{ current_variant.price | money }}</span>
+                </div>
+              </label>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- comment -%} Add to Cart {%- endcomment -%}
+        <div class="pdp-buybox__cta-wrapper">
+          {%- form 'product', product -%}
+            <input type="hidden" name="id" value="{{ current_variant.id }}">
+            {%- if product.selling_plan_groups.size > 0 and section.settings.enable_selling_plans -%}
+              <input type="hidden" name="selling_plan" id="pdp-selling-plan-input" value="{{ product.selling_plan_groups.first.selling_plans.first.id }}">
+            {%- endif -%}
+            <button
+              type="submit"
+              class="pdp-cta-primary"
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              {%- if current_variant.available -%}
+                {{ 'sections.pdp_buybox.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          {%- endform -%}
+
+          {%- comment -%} USPs {%- endcomment -%}
+          <div class="pdp-usp-row">
+            {%- if section.settings.usp_1_text != blank -%}
+              <div class="pdp-usp-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.35 5.35l-4 4a.5.5 0 01-.7 0l-2-2a.5.5 0 01.7-.7L7 9.29l3.65-3.64a.5.5 0 01.7.7z" fill="#2A523F"/></svg>
+                <span>{{ section.settings.usp_1_text }}</span>
+              </div>
+            {%- endif -%}
+            {%- if section.settings.usp_2_text != blank -%}
+              <div class="pdp-usp-item">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.35 5.35l-4 4a.5.5 0 01-.7 0l-2-2a.5.5 0 01.7-.7L7 9.29l3.65-3.64a.5.5 0 01.7.7z" fill="#2A523F"/></svg>
+                <span>{{ section.settings.usp_2_text }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- else -%}
+  <div class="pdp-buybox-section">
+    <p>{{ 'content.product_information' | t }}</p>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .pdp-buybox-section {
+    padding-block-start: var(--pdp-padding-top, 0px);
+    padding-block-end: var(--pdp-padding-bottom, 0px);
+  }
+
+  .pdp-buybox__layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Media / Gallery */
+  .pdp-buybox__media {
+    width: 100%;
+  }
+
+  .pdp-buybox__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pdp-buybox__main-image-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+    background-color: #F1F1EA;
+  }
+
+  .pdp-buybox__main-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pdp-buybox__main-image--placeholder {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pdp-buybox__image-badge {
+    position: absolute;
+    inset-block-end: 12px;
+    inset-inline-start: 12px;
+  }
+
+  .pdp-buybox__thumbnails {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-inline: 0;
+    scrollbar-width: none;
+  }
+
+  .pdp-buybox__thumbnails::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pdp-buybox__thumbnail {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border: 1px solid transparent;
+    background: #E7E6E2;
+    cursor: pointer;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .pdp-buybox__thumbnail--active {
+    border-color: #0F1F18;
+  }
+
+  .pdp-buybox__thumbnail:focus-visible {
+    outline: 2px solid #141414;
+    outline-offset: 2px;
+  }
+
+  .pdp-buybox__thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Details */
+  .pdp-buybox__details {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-inline: 16px;
+  }
+
+  /* Green Hero */
+  .pdp-buybox__hero {
+    background-color: #2A523F;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-inline: -16px;
+  }
+
+  .pdp-buybox__badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pdp-buybox__title {
+    font-family: 'Simplon Norm', var(--font-heading--family), sans-serif;
+    font-weight: 300;
+    font-size: 32px;
+    line-height: 40px;
+    color: #FFFFFF;
+    margin: 0;
+  }
+
+  .pdp-buybox__rating-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .pdp-buybox__rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pdp-buybox__rating-text {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .pdp-buybox__price {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pdp-buybox__price-sale {
+    font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 28px;
+    color: #FFFFFF;
+  }
+
+  .pdp-buybox__price-compare {
+    font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 24px;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: line-through;
+  }
+
+  .pdp-buybox__tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pdp-buybox__description {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pdp-buybox__description-text {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    color: #FFFFFF;
+  }
+
+  .pdp-buybox__supplement-link {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+
+  /* Size Selector */
+  .pdp-buybox__size-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pdp-buybox__selector-label {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .pdp-buybox__selector-label-text {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    color: #141414;
+  }
+
+  .pdp-buybox__selector-label-value {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: #141414;
+  }
+
+  .pdp-buybox__size-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pdp-buybox__size-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #D0D0BC;
+    background: transparent;
+    cursor: pointer;
+    min-height: 56px;
+    width: 100%;
+    text-align: start;
+    transition: border-color 0.15s ease;
+  }
+
+  .pdp-buybox__size-option--selected {
+    border-color: #141414;
+  }
+
+  .pdp-buybox__size-option--unavailable {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .pdp-buybox__size-option:focus-visible {
+    outline: 2px solid #141414;
+    outline-offset: 2px;
+  }
+
+  .pdp-buybox__size-option-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .pdp-buybox__size-option-title {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: #141414;
+  }
+
+  .pdp-buybox__size-option-price {
+    font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: #141414;
+  }
+
+  .pdp-buybox__size-option-compare {
+    font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 300;
+    color: #999;
+  }
+
+  /* Frequency Selector */
+  .pdp-buybox__frequency {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pdp-buybox__frequency-options {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pdp-buybox__frequency-option {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border: 1px solid #D0D0BC;
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+    margin-block-start: -1px;
+  }
+
+  .pdp-buybox__frequency-option:first-child {
+    margin-block-start: 0;
+  }
+
+  .pdp-buybox__frequency-option--selected,
+  .pdp-buybox__frequency-option:has(input:checked) {
+    border-color: #141414;
+    z-index: 1;
+  }
+
+  .pdp-buybox__frequency-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .pdp-buybox__frequency-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pdp-buybox__frequency-name {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: #141414;
+  }
+
+  .pdp-buybox__frequency-price {
+    font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: #141414;
+  }
+
+  /* CTA */
+  .pdp-buybox__cta-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Desktop */
+  @media screen and (min-width: 750px) {
+    .pdp-buybox__layout {
+      flex-direction: row;
+      gap: 48px;
+      max-width: 1200px;
+      margin-inline: auto;
+      padding-inline: 40px;
+    }
+
+    .pdp-buybox__media {
+      flex: 1;
+      max-width: 55%;
+      position: sticky;
+      inset-block-start: 20px;
+      align-self: flex-start;
+    }
+
+    .pdp-buybox__details {
+      flex: 1;
+      max-width: 45%;
+      padding-inline: 0;
+    }
+
+    .pdp-buybox__hero {
+      margin-inline: 0;
+      border-radius: 4px;
+    }
+
+    .pdp-buybox__main-image-wrapper {
+      aspect-ratio: auto;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .pdp-buybox__layout {
+      gap: 64px;
+    }
+  }
+{% endstylesheet %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const thumbnails = document.querySelectorAll('.pdp-buybox__thumbnail');
+    const mainImage = document.getElementById('pdp-main-image');
+
+    if (thumbnails.length && mainImage) {
+      for (const thumb of thumbnails) {
+        thumb.addEventListener('click', function() {
+          const img = this.querySelector('img');
+          if (img) {
+            mainImage.src = img.src.replace(/width=\d+/, 'width=800');
+            mainImage.alt = img.alt;
+            for (const t of thumbnails) {
+              t.classList.remove('pdp-buybox__thumbnail--active');
+            }
+            this.classList.add('pdp-buybox__thumbnail--active');
+          }
+        });
+      }
+    }
+
+    const sizeOptions = document.querySelectorAll('.pdp-buybox__size-option');
+    const variantInput = document.querySelector('.pdp-buybox__cta-wrapper input[name="id"]');
+    const sizeLabel = document.getElementById('pdp-selected-size');
+
+    for (const option of sizeOptions) {
+      option.addEventListener('click', function() {
+        if (this.disabled) return;
+        const variantId = this.dataset.variantId;
+        if (variantInput) variantInput.value = variantId;
+        for (const o of sizeOptions) {
+          o.classList.remove('pdp-buybox__size-option--selected');
+        }
+        this.classList.add('pdp-buybox__size-option--selected');
+        const title = this.querySelector('.pdp-buybox__size-option-title');
+        if (sizeLabel && title) sizeLabel.textContent = title.textContent;
+      });
+    }
+
+    const frequencyRadios = document.querySelectorAll('.pdp-buybox__frequency-radio');
+    const sellingPlanInput = document.getElementById('pdp-selling-plan-input');
+
+    for (const radio of frequencyRadios) {
+      radio.addEventListener('change', function() {
+        if (sellingPlanInput) sellingPlanInput.value = this.value;
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:names.pdp_buybox",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.product_page"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "t:settings.pdp_badge_text",
+      "default": "FREE WELCOME KIT"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_new_badge",
+      "label": "t:settings.pdp_show_new_badge",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "tags",
+      "label": "t:settings.pdp_tags",
+      "default": "30 servings,Fresh & Citrusy,Immune Defense"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_selling_plans",
+      "label": "t:settings.pdp_enable_selling_plans",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "USPs"
+    },
+    {
+      "type": "text",
+      "id": "usp_1_text",
+      "label": "t:settings.pdp_usp_1_text",
+      "default": "Free shipping on orders $50+"
+    },
+    {
+      "type": "text",
+      "id": "usp_2_text",
+      "label": "t:settings.pdp_usp_2_text",
+      "default": "90-day money-back guarantee"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.pdp_buybox"
+    }
+  ]
+}
+{% endschema %}

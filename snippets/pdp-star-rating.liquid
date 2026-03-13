@@ -1,0 +1,62 @@
+{% doc %}
+  Star Rating Component
+
+  Renders SVG stars with partial fill support for half-stars.
+
+  @param rating {Number} Rating value (e.g. 4.5) - default: 5
+  @param size {Number} Star size in px - default: 14
+  @param show_count {Boolean} Show review count text - default: false
+  @param count {Number} Number of reviews - default: 0
+  @param count_text {String} Custom count text override
+  @param color {String} Star fill color - default: #EABD0A
+
+  @example
+    {% render 'pdp-star-rating', rating: 4.5, size: 14, show_count: true, count: 690 %}
+{% enddoc %}
+
+{% liquid
+  assign rating = rating | default: 5
+  assign size = size | default: 14
+  assign show_count = show_count | default: false
+  assign count = count | default: 0
+  assign color = color | default: '#EABD0A'
+  assign empty_color = empty_color | default: '#D9D9D9'
+%}
+
+<div class="pdp-stars" aria-label="{{ rating }} out of 5 stars">
+  {%- for i in (1..5) -%}
+    {%- if rating >= i -%}
+      {%- comment -%} Full star {%- endcomment -%}
+      <svg class="pdp-stars__icon" width="{{ size }}" height="{{ size }}" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M9 0L11.0206 5.88854H17.5595L12.2694 9.52291L14.29 15.4115L9 11.7771L3.70993 15.4115L5.73056 9.52291L0.440483 5.88854H6.97937L9 0Z" fill="{{ color }}"/>
+      </svg>
+    {%- elsif rating > i | minus: 1 -%}
+      {%- comment -%} Half star {%- endcomment -%}
+      {%- assign star_id = 'half-star-' | append: i | append: '-' | append: section.id -%}
+      <svg class="pdp-stars__icon" width="{{ size }}" height="{{ size }}" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="{{ star_id }}">
+            <stop offset="50%" stop-color="{{ color }}"/>
+            <stop offset="50%" stop-color="{{ empty_color }}"/>
+          </linearGradient>
+        </defs>
+        <path d="M9 0L11.0206 5.88854H17.5595L12.2694 9.52291L14.29 15.4115L9 11.7771L3.70993 15.4115L5.73056 9.52291L0.440483 5.88854H6.97937L9 0Z" fill="url(#{{ star_id }})"/>
+      </svg>
+    {%- else -%}
+      {%- comment -%} Empty star {%- endcomment -%}
+      <svg class="pdp-stars__icon" width="{{ size }}" height="{{ size }}" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M9 0L11.0206 5.88854H17.5595L12.2694 9.52291L14.29 15.4115L9 11.7771L3.70993 15.4115L5.73056 9.52291L0.440483 5.88854H6.97937L9 0Z" fill="{{ empty_color }}"/>
+      </svg>
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- if show_count and count > 0 -%}
+    <span class="pdp-stars__count">
+      {%- if count_text != blank -%}
+        {{ count_text }}
+      {%- else -%}
+        ({{ count }})
+      {%- endif -%}
+    </span>
+  {%- endif -%}
+</div>

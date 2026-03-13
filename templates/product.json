@@ -10,299 +10,459 @@
  {
   "sections": {
     "main": {
-      "type": "product-information",
-      "blocks": {
-        "media-gallery": {
-          "type": "_product-media-gallery",
-          "static": true,
-          "settings": {
-            "media_presentation": "grid",
-            "media_columns": "two",
-            "image_gap": 4,
-            "large_first_image": false,
-            "icons_style": "arrow",
-            "slideshow_controls_style": "counter",
-            "slideshow_mobile_controls_style": "dots",
-            "thumbnail_position": "right",
-            "thumbnail_width": 44,
-            "aspect_ratio": "adapt",
-            "constrain_to_viewport": true,
-            "media_fit": "contain",
-            "media_radius": 0,
-            "extend_media": false,
-            "zoom": true,
-            "video_loop": false,
-            "hide_variants": true,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "product-details": {
-          "type": "_product-details",
-          "static": true,
-          "settings": {
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "details_position": "flex-start",
-            "gap": 28,
-            "sticky_details_desktop": true,
-            "inherit_color_scheme": true,
-            "color_scheme": "scheme-1",
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 24,
-            "padding-block-end": 24,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "group_icgrde": {
-              "type": "group",
-              "name": "Header",
-              "settings": {
-                "link": "",
-                "open_in_new_tab": false,
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fit",
-                "custom_height": 100,
-                "inherit_color_scheme": true,
-                "color_scheme": "",
-                "background_media": "none",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "placeholder": "",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "text_xpVMaM": {
-                  "type": "text",
-                  "name": "t:names.title",
-                  "settings": {
-                    "text": "<h1>{{ closest.product.title }}</h1>",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "h3",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "color": "var(--color-foreground)",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "price_tVjtKg": {
-                  "type": "price",
-                  "settings": {
-                    "show_sale_price_first": true,
-                    "show_installments": false,
-                    "show_tax_info": false,
-                    "type_preset": "paragraph",
-                    "width": "100%",
-                    "alignment": "left",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "color": "var(--color-foreground)",
-                    "padding-block-start": 4,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                }
-              },
-              "block_order": [
-                "text_xpVMaM",
-                "price_tVjtKg"
-              ]
-            },
-            "divider_VJhene": {
-              "type": "_divider",
-              "name": "t:names.divider",
-              "settings": {
-                "thickness": 1,
-                "corner_radius": "square",
-                "width_percent": 100,
-                "padding-block-start": 0,
-                "padding-block-end": 0
-              },
-              "blocks": {}
-            },
-            "variant_picker_R3rGDr": {
-              "type": "variant-picker",
-              "settings": {
-                "variant_style": "buttons",
-                "show_swatches": false,
-                "alignment": "left",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "buy_buttons_eYQEYi": {
-              "type": "buy-buttons",
-              "settings": {
-                "stacking": true,
-                "show_pickup_availability": false,
-                "gift_card_form": true,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "quantity": {
-                  "type": "quantity",
-                  "static": true,
-                  "settings": {},
-                  "blocks": {}
-                },
-                "add-to-cart": {
-                  "type": "add-to-cart",
-                  "static": true,
-                  "settings": {
-                    "style_class": "button"
-                  },
-                  "blocks": {}
-                },
-                "accelerated-checkout": {
-                  "type": "accelerated-checkout",
-                  "static": true,
-                  "settings": {},
-                  "blocks": {}
-                }
-              },
-              "block_order": []
-            },
-            "text_aEtTtq": {
-              "type": "text",
-              "name": "Product description",
-              "settings": {
-                "text": "{{ closest.product.description }}",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-primary--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "group_icgrde",
-            "divider_VJhene",
-            "variant_picker_R3rGDr",
-            "buy_buttons_eYQEYi",
-            "text_aEtTtq"
-          ]
-        }
-      },
+      "type": "pdp-buybox",
       "settings": {
-        "content_width": "content-center-aligned",
-        "desktop_media_position": "left",
-        "equal_columns": false,
-        "limit_details_width": false,
-        "gap": 48,
-        "color_scheme": "",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "badge_text": "FREE WELCOME KIT",
+        "show_new_badge": true,
+        "tags": "30 servings,Fresh & Citrusy,Immune Defense",
+        "enable_selling_plans": true,
+        "usp_1_text": "Free shipping on orders $50+",
+        "usp_2_text": "90-day money-back guarantee",
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     },
-    "product_recommendations_qggXJq": {
-      "type": "product-recommendations",
-      "blocks": {
-        "text_cbcgyb": {
-          "type": "text",
-          "name": "t:names.header",
+    "pdp-upsell": {
+      "type": "pdp-upsell",
+      "settings": {
+        "heading": "You may also like",
+        "max_products": 2,
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
+    "pdp-reviews-carousel": {
+      "type": "pdp-reviews-carousel",
+      "blocks": [
+        {
+          "type": "review",
           "settings": {
-            "text": "<h3>You may also like </h3>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h4",
-            "font": "var(--font-primary--family)",
+            "quote": "I instantly loved it. I loved the convenience of one pack for all my greens and I loved the taste.",
+            "author": "Nicole B.",
+            "has_video": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "It's just an investment in your overall health; it's a really great investment and a great way to take care of your body.",
+            "author": "Sarah M.",
+            "has_video": false
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "I haven't missed a day yet. It's the first thing I do, and it just helps me stay focused throughout the day.",
+            "author": "James K.",
+            "has_video": false
+          }
+        }
+      ],
+      "settings": {
+        "heading": "Over 5,000 5-star reviews on Trustpilot",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "pdp-accordions": {
+      "type": "pdp-accordions",
+      "blocks": [
+        {
+          "type": "accordion-row",
+          "settings": {
+            "title": "Description",
+            "content_source": "product_description",
+            "default_open": true
+          }
+        },
+        {
+          "type": "accordion-row",
+          "settings": {
+            "title": "Ingredients",
+            "content_source": "metafield"
+          }
+        },
+        {
+          "type": "accordion-row",
+          "settings": {
+            "title": "How to use",
+            "content_source": "metafield"
+          }
+        }
+      ],
+      "settings": {
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "pdp-comparison-table": {
+      "type": "pdp-comparison-table",
+      "blocks": [
+        {
+          "type": "table-section-header",
+          "settings": {
+            "title": "Ingredients"
+          }
+        },
+        {
+          "type": "table-row",
+          "settings": {
+            "feature_text": "Organic Greens",
+            "factor_form_value": "check",
+            "others_value": "x"
+          }
+        },
+        {
+          "type": "table-row",
+          "settings": {
+            "feature_text": "Gut Health Blend",
+            "factor_form_value": "check",
+            "others_value": "x"
+          }
+        },
+        {
+          "type": "table-row",
+          "settings": {
+            "feature_text": "Adaptogens",
+            "factor_form_value": "check",
+            "others_value": "x"
+          }
+        },
+        {
+          "type": "table-row",
+          "settings": {
+            "feature_text": "B Vitamins",
+            "factor_form_value": "check",
+            "others_value": "check"
+          }
+        },
+        {
+          "type": "table-section-header",
+          "settings": {
+            "title": "Quality Standards"
+          }
+        },
+        {
+          "type": "table-row",
+          "settings": {
+            "feature_text": "3rd party tested",
+            "factor_form_value": "check",
+            "others_value": "x"
+          }
+        },
+        {
+          "type": "table-row",
+          "settings": {
+            "feature_text": "No artificial sweeteners",
+            "factor_form_value": "check",
+            "others_value": "x"
+          }
+        },
+        {
+          "type": "table-row",
+          "settings": {
+            "feature_text": "NSF Certified",
+            "factor_form_value": "check",
+            "others_value": "x"
+          }
+        }
+      ],
+      "settings": {
+        "heading": "Better Taste, Better Results",
+        "description": "76% stick with Factor Form longer because of its award-winning taste.",
+        "footnote": "† In a 3rd-party blind taste test with 115 adults from the general population.",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "ticker": {
+      "type": "marquee",
+      "blocks": {
+        "text_1": {
+          "type": "text",
+          "settings": {
+            "text": "Over 5,000 5-star reviews",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "width": "fit-content"
+          }
+        },
+        "text_2": {
+          "type": "text",
+          "settings": {
+            "text": "NSF Certified for Sport",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "width": "fit-content"
+          }
+        },
+        "text_3": {
+          "type": "text",
+          "settings": {
+            "text": "90-day money-back guarantee",
+            "type_preset": "custom",
+            "font": "var(--font-body--family)",
+            "font_size": "0.875rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "width": "fit-content"
+          }
+        }
+      },
+      "block_order": ["text_1", "text_2", "text_3"],
+      "settings": {
+        "movement_direction": "normal",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 16,
+        "padding-block-end": 16,
+        "gap_between_elements": 40
+      }
+    },
+    "pdp-dietitians": {
+      "type": "pdp-dietitians",
+      "blocks": [
+        {
+          "type": "dietitian-card",
+          "settings": {
+            "quote": "\"A rigorous 'no list' of over 100 banned ingredients\"",
+            "body": "Factor Form upholds strong nutrition and ingredient standards across all products. We ensure only high quality ingredients make it into our products",
+            "author_name": "Kara Kash",
+            "author_title": "Research & Development"
+          }
+        },
+        {
+          "type": "dietitian-card",
+          "settings": {
+            "quote": "\"One serving equals a whole serving of green leafy veggies\"",
+            "body": "I love that the vitamin and mineral content is balanced; the daily value percentages aren't excessive",
+            "author_name": "Carlie Williams",
+            "author_title": "Dietitian + Personal Trainer"
+          }
+        },
+        {
+          "type": "dietitian-card",
+          "settings": {
+            "quote": "\"A good mix of B vitamins along with typical electrolytes\"",
+            "body": "B Vitamins act as coenzymes when your body is metabolizing energy, so it's nice to have that in an electrolyte mix",
+            "author_name": "Olivia Hamilton",
+            "author_title": "Dietitian + Personal Trainer"
+          }
+        }
+      ],
+      "settings": {
+        "heading": "Backed by Dietitians",
+        "description": "Formulated with guidance from Factor's in-house dietitians to help you meet your wellness goals with confidence",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "pdp-benefits": {
+      "type": "pdp-benefits",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Gut Health Support",
+            "description": "Supports a balanced and healthy digestive system."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Immune Support",
+            "description": "Helps strengthen your body's natural defense system."
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "title": "Energy and Mood",
+            "description": "Boosts daily energy levels and promotes a positive mood."
+          }
+        }
+      ],
+      "settings": {
+        "heading": "Benefits on the go",
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    },
+    "pdp-results": {
+      "type": "pdp-results",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "value": "88%",
+            "description": "Noticed improved digestion within the first 30 days."
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "76%",
+            "description": "Reported stronger immune response during seasonal changes."
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "99%",
+            "description": "Loved getting an extra daily serving of vegetables."
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "value": "75%",
+            "description": "Had more energy throughout the day."
+          }
+        }
+      ],
+      "settings": {
+        "heading": "Real Ingredients, Real Results",
+        "description": "Active customers share how Daily Greens made a difference†.",
+        "footnote": "†Based on self-reported feedback from 75 verified customers; individual results will vary.",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "pdp-ingredients": {
+      "type": "pdp-ingredients",
+      "blocks": [
+        {
+          "type": "ingredient",
+          "settings": {
+            "title": "Greens and fruits blend",
+            "description": "Leafy greens and superfood fruits help pack nutrients and a full serving of vegetables into your daily routine."
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "title": "Gut health blend",
+            "description": "Prebiotic fiber plus two strains of live probiotics promote a healthy gut and support digestive health.*"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "title": "Adaptogen blend",
+            "description": "Rhodiola, Lion's Mane, and Ashwagandha support cognitive function, better sleep, healthy aging, and reduce everyday stress.*"
+          }
+        },
+        {
+          "type": "ingredient",
+          "settings": {
+            "title": "Energy blend",
+            "description": "B vitamins, ginseng, and adaptogens naturally support energy without caffeine.*"
+          }
+        }
+      ],
+      "settings": {
+        "heading": "Quality Ingredients",
+        "show_view_all": true,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "pdp-customer-reviews": {
+      "type": "pdp-customer-reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "date": "10/10/25",
+            "title": "Loved the taste",
+            "body": "I instantly loved it. I loved the convenience of one pack for all my greens and I loved the taste.",
+            "author": "Nicole B.",
+            "verified": true,
+            "paid_review": true,
+            "helpful_up": 4,
+            "helpful_down": 0
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "date": "10/10/25",
+            "title": "Helps stay focused",
+            "body": "I haven't missed a day yet. It's the first thing I do, and it just helps me stay focused throughout the day, it really helps me get over that hump and not have to worry about getting an extra cup of coffee.",
+            "author": "Nicole B.",
+            "verified": true,
+            "paid_review": true,
+            "helpful_up": 4,
+            "helpful_down": 0
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "date": "10/10/25",
+            "title": "Really great investment",
+            "body": "It's just an investment in your overall health; it's a really great investment and a great way to take care of your body.",
+            "author": "Nicole B.",
+            "verified": true,
+            "paid_review": true,
+            "helpful_up": 4,
+            "helpful_down": 0
+          }
+        }
+      ],
+      "settings": {
+        "heading": "Customer Reviews",
+        "rating_value": "4.5",
+        "total_reviews": "690",
+        "show_write_review": true,
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
+    },
+    "pdp-faqs": {
+      "type": "section",
+      "blocks": {
+        "faq_heading": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Frequently Asked Questions</h2>",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
             "font_size": "",
             "line_height": "normal",
             "letter_spacing": "normal",
             "case": "none",
             "wrap": "pretty",
-            "color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
+            "width": "fit-content",
+            "max_width": "narrow",
+            "alignment": "left",
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
-          },
-          "blocks": {}
+          }
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
+        "faq_accordion": {
+          "type": "accordion",
           "settings": {
-            "product_card_gap": 8,
+            "icon": "caret",
+            "dividers": true,
+            "type_preset": "h5",
             "inherit_color_scheme": true,
             "color_scheme": "",
             "border": "none",
@@ -310,101 +470,179 @@
             "border_opacity": 100,
             "border_radius": 0,
             "padding-block-start": 0,
-            "padding-block-end": 8,
+            "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
           "blocks": {
-            "product_card_gallery_DNizbJ": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
+            "faq_row_1": {
+              "type": "_accordion-row",
               "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "heading": "What is in Factor Form Daily Greens?"
               },
-              "blocks": {}
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Our Daily Greens formula contains a blend of organic greens, adaptogens, probiotics, and B vitamins designed to support your overall wellness.</p>",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  }
+                }
+              },
+              "block_order": ["text"]
             },
-            "product_title_M7MJkb": {
-              "type": "product-title",
-              "name": "t:names.product_title",
+            "faq_row_2": {
+              "type": "_accordion-row",
               "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "var(--color-foreground)",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "heading": "How do I use Daily Greens?"
               },
-              "blocks": {}
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Simply mix one packet into 8-12oz of cold water or your favorite beverage. Enjoy once daily, preferably in the morning.</p>",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  }
+                }
+              },
+              "block_order": ["text"]
             },
-            "price_gLWgA6": {
-              "type": "price",
+            "faq_row_3": {
+              "type": "_accordion-row",
               "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "color": "var(--color-foreground)",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "heading": "Is there a money-back guarantee?"
               },
-              "blocks": {}
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Yes! We offer a 90-day money-back guarantee. If you're not satisfied with your purchase, contact us for a full refund.</p>",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  }
+                }
+              },
+              "block_order": ["text"]
+            },
+            "faq_row_4": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "What does it taste like?"
+              },
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>Our Daily Greens has a fresh, citrusy flavor that's been rated #1 in taste by independent testers. It's designed to be enjoyable, not just nutritious.</p>",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  }
+                }
+              },
+              "block_order": ["text"]
+            },
+            "faq_row_5": {
+              "type": "_accordion-row",
+              "settings": {
+                "heading": "How much does shipping cost?"
+              },
+              "blocks": {
+                "text": {
+                  "type": "text",
+                  "settings": {
+                    "text": "<p>We offer free shipping on all orders over $50. Standard shipping rates apply for orders under $50.</p>",
+                    "type_preset": "rte",
+                    "font": "var(--font-body--family)",
+                    "font_size": "",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  }
+                }
+              },
+              "block_order": ["text"]
             }
           },
-          "block_order": [
-            "product_card_gallery_DNizbJ",
-            "product_title_M7MJkb",
-            "price_gLWgA6"
-          ]
+          "block_order": ["faq_row_1", "faq_row_2", "faq_row_3", "faq_row_4", "faq_row_5"]
         }
       },
-      "block_order": [
-        "text_cbcgyb"
-      ],
-      "name": "t:names.product_recommendations",
+      "block_order": ["faq_heading", "faq_accordion"],
       "settings": {
-        "product": "{{ closest.product }}",
-        "recommendation_type": "related",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 4,
-        "columns": 4,
-        "mobile_columns": "2",
-        "columns_gap": 12,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 32,
         "section_width": "page-width",
-        "gap": 28,
-        "color_scheme": "scheme-1",
+        "section_height": "",
+        "color_scheme": "",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
         "padding-block-start": 48,
         "padding-block-end": 48
       }
@@ -412,6 +650,16 @@
   },
   "order": [
     "main",
-    "product_recommendations_qggXJq"
+    "pdp-upsell",
+    "pdp-reviews-carousel",
+    "pdp-accordions",
+    "pdp-comparison-table",
+    "ticker",
+    "pdp-dietitians",
+    "pdp-benefits",
+    "pdp-results",
+    "pdp-ingredients",
+    "pdp-customer-reviews",
+    "pdp-faqs"
   ]
 }

@@ -1,0 +1,291 @@
+{{ 'pdp-custom.css' | asset_url | stylesheet_tag }}
+
+{%- assign upsell_collection = section.settings.collection -%}
+{%- assign max_products = section.settings.max_products | default: 2 -%}
+
+<div
+  class="pdp-upsell-section"
+  style="--pdp-padding-top: {{ section.settings.padding_top }}px; --pdp-padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="pdp-upsell__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="pdp-upsell__heading">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="pdp-upsell__cards">
+      {%- if upsell_collection != blank -%}
+        {%- for product in upsell_collection.products limit: max_products -%}
+          <article class="pdp-upsell__card" aria-labelledby="upsell-title-{{ product.id }}">
+            <div class="pdp-upsell__card-content">
+              <div class="pdp-upsell__card-image">
+                {%- if product.featured_image -%}
+                  <img
+                    src="{{ product.featured_image | image_url: width: 176 }}"
+                    alt="{{ product.featured_image.alt | escape }}"
+                    width="88"
+                    height="88"
+                    loading="lazy"
+                  >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag }}
+                {%- endif -%}
+              </div>
+              <div class="pdp-upsell__card-info">
+                <div class="pdp-upsell__card-title-rating">
+                  <h3 id="upsell-title-{{ product.id }}" class="pdp-upsell__card-title">
+                    <a href="{{ product.url }}" class="pdp-upsell__card-link">{{ product.title | truncate: 30 }}</a>
+                  </h3>
+                  <div class="pdp-upsell__card-rating">
+                    {% render 'pdp-star-rating', rating: 4.5, size: 10 %}
+                  </div>
+                </div>
+                <div class="pdp-upsell__card-price">
+                  <span class="pdp-upsell__card-price-current">{{ product.price | money }}</span>
+                  {%- if product.compare_at_price > product.price -%}
+                    <s class="pdp-upsell__card-price-compare">{{ product.compare_at_price | money }}</s>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+            <div class="pdp-upsell__card-action">
+              <a href="{{ product.url }}" class="pdp-cta-compact" aria-label="Add {{ product.title }}">ADD</a>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..2) -%}
+          <article class="pdp-upsell__card">
+            <div class="pdp-upsell__card-content">
+              <div class="pdp-upsell__card-image">
+                {{ 'product-1' | placeholder_svg_tag }}
+              </div>
+              <div class="pdp-upsell__card-info">
+                <div class="pdp-upsell__card-title-rating">
+                  <h3 class="pdp-upsell__card-title">Product {{ i }}</h3>
+                  <div class="pdp-upsell__card-rating">
+                    {% render 'pdp-star-rating', rating: 4.5, size: 10 %}
+                  </div>
+                </div>
+                <div class="pdp-upsell__card-price">
+                  <span class="pdp-upsell__card-price-current">$41.39</span>
+                  <s class="pdp-upsell__card-price-compare">$68.99</s>
+                </div>
+              </div>
+            </div>
+            <div class="pdp-upsell__card-action">
+              <span class="pdp-cta-compact">ADD</span>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .pdp-upsell-section {
+    padding-block-start: var(--pdp-padding-top, 24px);
+    padding-block-end: var(--pdp-padding-bottom, 24px);
+  }
+
+  .pdp-upsell__inner {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pdp-upsell__heading {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: #141414;
+    margin: 0;
+  }
+
+  .pdp-upsell__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .pdp-upsell__card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border: 1px solid #D0D0BC;
+    padding: 0;
+    gap: 12px;
+  }
+
+  .pdp-upsell__card-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pdp-upsell__card-image {
+    flex-shrink: 0;
+    width: 88px;
+    height: 88px;
+    border-inline-end: 1px solid #D0D0BC;
+    overflow: hidden;
+  }
+
+  .pdp-upsell__card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pdp-upsell__card-image svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pdp-upsell__card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-block: 8px;
+    min-width: 0;
+  }
+
+  .pdp-upsell__card-title-rating {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pdp-upsell__card-title {
+    font-family: 'Plus Jakarta Sans', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    color: #141414;
+    margin: 0;
+  }
+
+  .pdp-upsell__card-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .pdp-upsell__card-link:hover {
+    text-decoration: underline;
+  }
+
+  .pdp-upsell__card-link:focus-visible {
+    outline: 2px solid #141414;
+    outline-offset: 2px;
+  }
+
+  .pdp-upsell__card-price {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pdp-upsell__card-price-current {
+    font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: #141414;
+  }
+
+  .pdp-upsell__card-price-compare {
+    font-family: 'Simplon Norm', var(--font-body--family), sans-serif;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 300;
+    color: #999;
+  }
+
+  .pdp-upsell__card-action {
+    flex-shrink: 0;
+    padding-inline-end: 16px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .pdp-upsell__inner {
+      padding-inline: 40px;
+    }
+
+    .pdp-upsell__cards {
+      flex-direction: row;
+      gap: 16px;
+    }
+
+    .pdp-upsell__card {
+      flex: 1;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.pdp_upsell",
+  "tag": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "You may also like"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:settings.collection"
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "t:settings.items_to_show",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:settings.top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:settings.bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.pdp_upsell"
+    }
+  ]
+}
+{% endschema %}
