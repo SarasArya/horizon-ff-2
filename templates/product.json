@@ -24,8 +24,8 @@
     },
     "pdp-reviews-carousel": {
       "type": "pdp-reviews-carousel",
-      "blocks": [
-        {
+      "blocks": {
+        "review_1": {
           "type": "review",
           "settings": {
             "avatar": "shopify://shop_images/greens-nicole-b-1-fe47c605.png",
@@ -34,7 +34,7 @@
             "has_video": true
           }
         },
-        {
+        "review_2": {
           "type": "review",
           "settings": {
             "avatar": "shopify://shop_images/greens-nicole-b-1-0d1017b5.png",
@@ -43,7 +43,7 @@
             "has_video": false
           }
         },
-        {
+        "review_3": {
           "type": "review",
           "settings": {
             "avatar": "shopify://shop_images/greens-nicole-b-1-b75cfeb2.png",
@@ -52,7 +52,7 @@
             "has_video": false
           }
         },
-        {
+        "review_4": {
           "type": "review",
           "settings": {
             "avatar": "shopify://shop_images/greens-nicole-b-1-562c07bc.png",
@@ -61,7 +61,8 @@
             "has_video": false
           }
         }
-      ],
+      },
+      "block_order": ["review_1", "review_2", "review_3", "review_4"],
       "settings": {
         "heading": "Over 5,000 5-star reviews\non Trustpilot",
         "padding_top": 40,
@@ -70,8 +71,8 @@
     },
     "pdp-accordions": {
       "type": "pdp-accordions",
-      "blocks": [
-        {
+      "blocks": {
+        "accordion_1": {
           "type": "accordion-row",
           "settings": {
             "title": "Description",
@@ -79,21 +80,22 @@
             "default_open": true
           }
         },
-        {
+        "accordion_2": {
           "type": "accordion-row",
           "settings": {
             "title": "Ingredients",
             "content_source": "metafield"
           }
         },
-        {
+        "accordion_3": {
           "type": "accordion-row",
           "settings": {
             "title": "How to use",
             "content_source": "metafield"
           }
         }
-      ],
+      },
+      "block_order": ["accordion_1", "accordion_2", "accordion_3"],
       "settings": {
         "padding_top": 16,
         "padding_bottom": 16
@@ -101,14 +103,14 @@
     },
     "pdp-comparison-table": {
       "type": "pdp-comparison-table",
-      "blocks": [
-        {
+      "blocks": {
+        "header_1": {
           "type": "table-section-header",
           "settings": {
             "title": "Taste Comparison"
           }
         },
-        {
+        "row_1": {
           "type": "table-row",
           "settings": {
             "feature_text": "#1 in taste, texture & aroma",
@@ -116,13 +118,13 @@
             "others_value": "x"
           }
         },
-        {
+        "header_2": {
           "type": "table-section-header",
           "settings": {
             "title": "More reasons"
           }
         },
-        {
+        "row_2": {
           "type": "table-row",
           "settings": {
             "feature_text": "1 full serving of vegetables",
@@ -130,7 +132,7 @@
             "others_value": "x"
           }
         },
-        {
+        "row_3": {
           "type": "table-row",
           "settings": {
             "feature_text": "No megadoses (<100% DV)",
@@ -138,7 +140,7 @@
             "others_value": "x"
           }
         },
-        {
+        "row_4": {
           "type": "table-row",
           "settings": {
             "feature_text": "Under $2 per serving",
@@ -146,7 +148,7 @@
             "others_value": "x"
           }
         },
-        {
+        "row_5": {
           "type": "table-row",
           "settings": {
             "feature_text": "Single-serving packets",
@@ -154,7 +156,8 @@
             "others_value": "check"
           }
         }
-      ],
+      },
+      "block_order": ["header_1", "row_1", "header_2", "row_2", "row_3", "row_4", "row_5"],
       "settings": {
         "heading": "Better Taste, Better Results",
         "description": "76% stick with Factor Form longer because of its award-winning taste.",
@@ -264,8 +267,8 @@
     },
     "pdp-dietitians": {
       "type": "pdp-dietitians",
-      "blocks": [
-        {
+      "blocks": {
+        "card_1": {
           "type": "dietitian-card",
           "settings": {
             "image": "shopify://shop_images/silo-1-95e9417a.png",
@@ -275,7 +278,7 @@
             "author_title": "Research & Development"
           }
         },
-        {
+        "card_2": {
           "type": "dietitian-card",
           "settings": {
             "image": "shopify://shop_images/silo-1-b1e293cc.png",
@@ -285,7 +288,7 @@
             "author_title": "Dietitian + Personal Trainer"
           }
         },
-        {
+        "card_3": {
           "type": "dietitian-card",
           "settings": {
             "image": "shopify://shop_images/silo-1-44fed773.png",
@@ -295,7 +298,8 @@
             "author_title": "Dietitian + Personal Trainer"
           }
         }
-      ],
+      },
+      "block_order": ["card_1", "card_2", "card_3"],
       "settings": {
         "heading": "Backed by Dietitians",
         "description": "Formulated with guidance from Factor's in-house dietitians to help you meet your wellness goals with confidence",
@@ -305,29 +309,30 @@
     },
     "pdp-benefits": {
       "type": "pdp-benefits",
-      "blocks": [
-        {
+      "blocks": {
+        "benefit_1": {
           "type": "benefit",
           "settings": {
             "title": "Gut Health Support",
             "description": "Supports a balanced and healthy digestive system."
           }
         },
-        {
+        "benefit_2": {
           "type": "benefit",
           "settings": {
             "title": "Immune Support",
             "description": "Helps strengthen your body's natural defense system."
           }
         },
-        {
+        "benefit_3": {
           "type": "benefit",
           "settings": {
             "title": "Energy and Mood",
             "description": "Boosts daily energy levels and promotes a positive mood."
           }
         }
-      ],
+      },
+      "block_order": ["benefit_1", "benefit_2", "benefit_3"],
       "settings": {
         "image": "shopify://shop_images/daily-nouri-d37stewmyqy-unsplash-3-59e7958c.png",
         "heading": "Benefits on the go",
@@ -337,36 +342,37 @@
     },
     "pdp-results": {
       "type": "pdp-results",
-      "blocks": [
-        {
+      "blocks": {
+        "stat_1": {
           "type": "stat",
           "settings": {
             "value": "88%",
             "description": "Supports a balanced and healthy digestive system."
           }
         },
-        {
+        "stat_2": {
           "type": "stat",
           "settings": {
             "value": "76%",
             "description": "Supports a balanced and healthy digestive system."
           }
         },
-        {
+        "stat_3": {
           "type": "stat",
           "settings": {
             "value": "99%",
             "description": "loved getting an extra daily serving of vegetables"
           }
         },
-        {
+        "stat_4": {
           "type": "stat",
           "settings": {
             "value": "75%",
             "description": "Had more energy"
           }
         }
-      ],
+      },
+      "block_order": ["stat_1", "stat_2", "stat_3", "stat_4"],
       "settings": {
         "heading": "Real Ingredients, Real Results",
         "description": "Active customers share how Daily Greens made a difference†.",
@@ -377,8 +383,8 @@
     },
     "pdp-ingredients": {
       "type": "pdp-ingredients",
-      "blocks": [
-        {
+      "blocks": {
+        "ingredient_1": {
           "type": "ingredient",
           "settings": {
             "image": "shopify://shop_images/silo-1-43d51489.png",
@@ -386,7 +392,7 @@
             "description": "Leafy greens and superfood fruits help pack nutrients and a full serving of vegetables into your daily routine."
           }
         },
-        {
+        "ingredient_2": {
           "type": "ingredient",
           "settings": {
             "image": "shopify://shop_images/silo-1-3974f34b.png",
@@ -394,7 +400,7 @@
             "description": "Prebiotic fiber plus two strains of live probiotics promote a healthy gut and support digestive health.*"
           }
         },
-        {
+        "ingredient_3": {
           "type": "ingredient",
           "settings": {
             "image": "shopify://shop_images/silo-1-3e42f80f.png",
@@ -402,7 +408,7 @@
             "description": "Rhodiola, Lion's Mane, and Ashwagandha support cognitive function, better sleep, healthy aging, and reduce everyday stress.*"
           }
         },
-        {
+        "ingredient_4": {
           "type": "ingredient",
           "settings": {
             "image": "shopify://shop_images/silo-1-6445605e.png",
@@ -410,7 +416,8 @@
             "description": "B vitamins, ginseng, and adaptogens naturally support energy without caffeine.*"
           }
         }
-      ],
+      },
+      "block_order": ["ingredient_1", "ingredient_2", "ingredient_3", "ingredient_4"],
       "settings": {
         "heading": "Quality Ingredients",
         "show_view_all": true,
@@ -420,8 +427,8 @@
     },
     "pdp-customer-reviews": {
       "type": "pdp-customer-reviews",
-      "blocks": [
-        {
+      "blocks": {
+        "review_1": {
           "type": "review",
           "settings": {
             "rating": 5,
@@ -435,7 +442,7 @@
             "helpful_down": 0
           }
         },
-        {
+        "review_2": {
           "type": "review",
           "settings": {
             "rating": 5,
@@ -449,7 +456,7 @@
             "helpful_down": 0
           }
         },
-        {
+        "review_3": {
           "type": "review",
           "settings": {
             "rating": 5,
@@ -463,7 +470,8 @@
             "helpful_down": 0
           }
         }
-      ],
+      },
+      "block_order": ["review_1", "review_2", "review_3"],
       "settings": {
         "heading": "Customer Reviews",
         "rating_value": "4.5",
