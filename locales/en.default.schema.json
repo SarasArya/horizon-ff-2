@@ -151,7 +151,12 @@
     "width": "Width",
     "width_is_automatically_optimized": "Width is automatically optimized for mobile.",
     "app_required_for_ratings": "An app is required for product ratings. [Learn more](https://help.shopify.com/manual/apps)",
-    "navigation": "Navigation"
+    "navigation": "Navigation",
+    "gallery": "Gallery",
+    "info_panel": "Info panel",
+    "subscription": "Subscription",
+    "cta": "Call to action",
+    "upsell": "Upsell"
   },
   "html_defaults": {
     "join_our_email_list": "<h2>Join our email list</h2>",
@@ -434,7 +439,10 @@
     "video_section": "Video",
     "view_all_button": "View all",
     "pills": "Pills",
-    "comparison_slider": "Comparison slider"
+    "comparison_slider": "Comparison slider",
+    "pdp_buybox": "PDP Buybox",
+    "tag": "Tag",
+    "accordion_item": "Accordion item"
   },
   "options": {
     "above_carousel": "Above carousel",
@@ -1174,7 +1182,35 @@
     "cs_slider_inner_color": "Slider inner color",
     "text_on_images": "Text on images",
     "x_position": "Horizontal position",
-    "y_position": "Vertical position"
+    "y_position": "Vertical position",
+    "gallery_badge": "Gallery badge",
+    "info_panel_bg": "Background",
+    "badge_1_text": "Badge 1 text",
+    "badge_1_bg": "Badge 1 background",
+    "badge_1_color": "Badge 1 color",
+    "badge_2_text": "Badge 2 text",
+    "badge_2_bg": "Badge 2 background",
+    "badge_2_color": "Badge 2 color",
+    "link_text": "Link text",
+    "link_url": "Link URL",
+    "enable_subscription": "Enable subscription",
+    "sub_badge_text": "Badge text",
+    "sub_badge_bg": "Badge background",
+    "save_badge_text": "Save text",
+    "sub_benefits": "Benefits",
+    "delivery_label": "Delivery label",
+    "delivery_opt_1": "Option 1",
+    "delivery_opt_2": "Option 2",
+    "usp_1": "USP 1",
+    "usp_2": "USP 2",
+    "upsell_heading": "Heading",
+    "upsell_product_1": "Product 1",
+    "upsell_product_2": "Product 2",
+    "tag_text": "Text",
+    "tag_bg_color": "Background",
+    "tag_text_color": "Color",
+    "accordion_heading": "Heading",
+    "accordion_content": "Content"
   },
   "text_defaults": {
     "accordion_heading": "Accordion heading",

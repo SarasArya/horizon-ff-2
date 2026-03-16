@@ -1,0 +1,726 @@
+{{ 'pdp-buybox.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'pdp-buybox.js' | asset_url }}" type="module"></script>
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign first_selling_plan_group = product.selling_plan_groups | first
+  assign has_selling_plans = false
+  if section.settings.enable_subscription and first_selling_plan_group != blank
+    assign has_selling_plans = true
+  endif
+-%}
+
+<pdp-buybox-component>
+  <section
+    id="section-{{ section.id }}"
+    class="pdp-buybox"
+    style="
+      --padding-block-start: {{ section.settings.padding-block-start }}px;
+      --padding-block-end: {{ section.settings.padding-block-end }}px;
+      --info-panel-bg: {{ section.settings.info_panel_bg }};
+    "
+  >
+    {%- comment -%} Gallery Column {%- endcomment -%}
+    <div class="pdp-buybox__gallery">
+      {%- comment -%} Desktop: 2-column grid {%- endcomment -%}
+      <div class="pdp-buybox__gallery-grid">
+        {% for media in product.media %}
+          {% if media.media_type == 'image' %}
+            <img
+              class="pdp-buybox__gallery-image"
+              src="{{ media | image_url: width: 800 }}"
+              alt="{{ media.alt | escape }}"
+              width="400"
+              height="400"
+              loading="{% if forloop.index <= 2 %}eager{% else %}lazy{% endif %}"
+            >
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      {%- comment -%} Mobile: single image + thumbnails {%- endcomment -%}
+      <div class="pdp-buybox__gallery-mobile">
+        {% if product.featured_image != blank %}
+          <img
+            ref="galleryMainImage"
+            class="pdp-buybox__gallery-main"
+            src="{{ product.featured_image | image_url: width: 800 }}"
+            alt="{{ product.featured_image.alt | escape }}"
+            width="390"
+            height="390"
+            loading="eager"
+          >
+        {% endif %}
+
+        {% if product.media.size > 1 %}
+          <div class="pdp-buybox__thumbnails">
+            {% for media in product.media %}
+              {% if media.media_type == 'image' %}
+                <button
+                  type="button"
+                  class="pdp-buybox__thumbnail{% if forloop.first %} is-active{% endif %}"
+                  data-full-src="{{ media | image_url: width: 800 }}"
+                  aria-label="{{ media.alt | escape | default: 'Product image' }}"
+                >
+                  <img
+                    src="{{ media | image_url: width: 128 }}"
+                    alt="{{ media.alt | escape }}"
+                    width="64"
+                    height="64"
+                    loading="lazy"
+                  >
+                </button>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      {% if section.settings.gallery_badge_text != blank %}
+        <span class="pdp-buybox__gallery-badge">
+          {{ section.settings.gallery_badge_text | escape }}
+        </span>
+      {% endif %}
+    </div>
+
+    {%- comment -%} Content Column {%- endcomment -%}
+    <div class="pdp-buybox__content">
+      <div class="pdp-buybox__main">
+        {%- comment -%} Info Panel {%- endcomment -%}
+        <div class="pdp-buybox__info-panel">
+          <div class="pdp-buybox__title-review">
+            {%- comment -%} Badges {%- endcomment -%}
+            {% if section.settings.badge_1_text != blank or section.settings.badge_2_text != blank %}
+              <div class="pdp-buybox__badges">
+                {% if section.settings.badge_1_text != blank %}
+                  <span
+                    class="pdp-buybox__badge"
+                    style="background-color: {{ section.settings.badge_1_bg }}; color: {{ section.settings.badge_1_color }};"
+                  >
+                    {{ section.settings.badge_1_text | escape }}
+                  </span>
+                {% endif %}
+                {% if section.settings.badge_2_text != blank %}
+                  <span
+                    class="pdp-buybox__badge"
+                    style="background-color: {{ section.settings.badge_2_bg }}; color: {{ section.settings.badge_2_color }};"
+                  >
+                    {{ section.settings.badge_2_text | escape }}
+                  </span>
+                {% endif %}
+              </div>
+            {% endif %}
+
+            {%- comment -%} Product Title {%- endcomment -%}
+            <h1 class="pdp-buybox__title">{{ product.title | escape }}</h1>
+
+            {%- comment -%} Rating + Price Row {%- endcomment -%}
+            <div class="pdp-buybox__rating-price">
+              <div class="pdp-buybox__rating">
+                <div class="pdp-buybox__stars">
+                  {% for i in (1..5) %}
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#FFD700" aria-hidden="true">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  {% endfor %}
+                </div>
+                <div class="pdp-buybox__rating-text">
+                  <span>4.9</span>
+                  <span>(51 Reviews)</span>
+                </div>
+              </div>
+              <div class="pdp-buybox__price-group">
+                <span ref="currentPrice" class="pdp-buybox__price-current">{{ current_variant.price | money }}</span>
+                {% if current_variant.compare_at_price > current_variant.price %}
+                  <s ref="comparePrice" class="pdp-buybox__price-compare">{{ current_variant.compare_at_price | money }}</s>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          {%- comment -%} Content Area: Tags + Description {%- endcomment -%}
+          <div class="pdp-buybox__info-content">
+            {%- comment -%} Tags {%- endcomment -%}
+            {% assign tag_blocks = section.blocks | where: 'type', 'tag' %}
+            {% if tag_blocks.size > 0 %}
+              <div class="pdp-buybox__tags">
+                {% for block in tag_blocks %}
+                  <span
+                    class="pdp-buybox__tag"
+                    style="background-color: {{ block.settings.bg_color }}; color: {{ block.settings.text_color }};"
+                    {{ block.shopify_attributes }}
+                  >
+                    {{ block.settings.text | escape }}
+                  </span>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            {%- comment -%} Description {%- endcomment -%}
+            {% if section.settings.description != blank %}
+              <div class="pdp-buybox__description">
+                <div class="pdp-buybox__description-text">
+                  {{ section.settings.description }}
+                </div>
+                {% if section.settings.link_text != blank %}
+                  {% if section.settings.link_url != blank %}
+                    <a href="{{ section.settings.link_url }}" class="pdp-buybox__supplement-link">
+                      {{ section.settings.link_text | escape }}
+                    </a>
+                  {% else %}
+                    <span class="pdp-buybox__supplement-link">
+                      {{ section.settings.link_text | escape }}
+                    </span>
+                  {% endif %}
+                {% endif %}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        {%- comment -%} Selections: Variants + Frequency + CTA {%- endcomment -%}
+        <div class="pdp-buybox__selections">
+          {% form 'product', product %}
+            <input ref="variantInput" type="hidden" name="id" value="{{ current_variant.id }}">
+            {% if has_selling_plans %}
+              <input ref="sellingPlanInput" type="hidden" name="selling_plan" value="{{ first_selling_plan_group.selling_plans.first.id }}">
+            {% endif %}
+
+            <div class="pdp-buybox__variants">
+              {%- comment -%} Variant Size Selector {%- endcomment -%}
+              {% if product.variants.size > 1 %}
+                <div class="pdp-buybox__variant-group">
+                  <div class="pdp-buybox__variant-label">
+                    <span class="pdp-buybox__variant-label-text">Select Size:</span>
+                    <span class="pdp-buybox__variant-label-value">{{ current_variant.title | escape }}</span>
+                  </div>
+                  <div class="pdp-buybox__variant-options">
+                    {% for variant in product.variants %}
+                      <button
+                        type="button"
+                        class="pdp-buybox__variant-card{% if variant == current_variant %} is-active{% endif %}"
+                        data-variant-id="{{ variant.id }}"
+                        data-variant-name="{{ variant.title | escape }}"
+                        {% unless variant.available %}disabled{% endunless %}
+                      >
+                        {% if variant.featured_image != blank %}
+                          <img
+                            class="pdp-buybox__variant-image"
+                            src="{{ variant.featured_image | image_url: width: 160 }}"
+                            alt="{{ variant.featured_image.alt | escape }}"
+                            width="56"
+                            height="56"
+                            loading="lazy"
+                          >
+                        {% endif %}
+                        <div class="pdp-buybox__variant-info">
+                          <span class="pdp-buybox__variant-name">{{ variant.title | escape }}</span>
+                          {% if variant.metafields.custom.per_day_price != blank %}
+                            <span class="pdp-buybox__variant-per-day">{{ variant.metafields.custom.per_day_price }}</span>
+                          {% endif %}
+                        </div>
+                      </button>
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endif %}
+
+              {%- comment -%} Frequency / Selling Plan Selector {%- endcomment -%}
+              {% if has_selling_plans %}
+                <div class="pdp-buybox__frequency">
+                  <span class="pdp-buybox__frequency-label">Select Frequency:</span>
+
+                  <div class="pdp-buybox__frequency-options">
+                    {%- comment -%} Subscribe option {%- endcomment -%}
+                    <div class="pdp-buybox__frequency-option pdp-buybox__frequency-option--subscribe is-active">
+                      {% if section.settings.sub_badge_text != blank %}
+                        <div class="pdp-buybox__sub-badge" style="background-color: {{ section.settings.sub_badge_bg }};">
+                          {{ section.settings.sub_badge_text | escape }}
+                        </div>
+                      {% endif %}
+
+                      <div class="pdp-buybox__sub-content">
+                        <div class="pdp-buybox__sub-left">
+                          <div class="pdp-buybox__radio-row">
+                            <input
+                              type="radio"
+                              name="purchase_option"
+                              id="subscribe-option-{{ section.id }}"
+                              value="subscribe"
+                              class="pdp-buybox__radio pdp-buybox__frequency-radio"
+                              checked
+                            >
+                            <label for="subscribe-option-{{ section.id }}" class="pdp-buybox__radio-label">Subscribe & Save</label>
+                          </div>
+
+                          <div ref="subDetails" class="pdp-buybox__sub-details">
+                            {% if section.settings.sub_benefits != blank %}
+                              <div class="pdp-buybox__sub-benefits">
+                                {{ section.settings.sub_benefits }}
+                              </div>
+                            {% endif %}
+
+                            {% if section.settings.delivery_label != blank %}
+                              <div class="pdp-buybox__delivery">
+                                <span class="pdp-buybox__delivery-label">{{ section.settings.delivery_label | escape }}</span>
+                                <div class="pdp-buybox__delivery-pills">
+                                  {% for selling_plan in first_selling_plan_group.selling_plans %}
+                                    <button
+                                      type="button"
+                                      class="pdp-buybox__delivery-pill{% if forloop.first %} is-active{% endif %}"
+                                      data-selling-plan-id="{{ selling_plan.id }}"
+                                    >
+                                      {{ selling_plan.name | escape }}
+                                    </button>
+                                  {% endfor %}
+                                  {% if first_selling_plan_group.selling_plans.size == 0 %}
+                                    {% if section.settings.delivery_opt_1 != blank %}
+                                      <button type="button" class="pdp-buybox__delivery-pill is-active">
+                                        {{ section.settings.delivery_opt_1 | escape }}
+                                      </button>
+                                    {% endif %}
+                                    {% if section.settings.delivery_opt_2 != blank %}
+                                      <button type="button" class="pdp-buybox__delivery-pill">
+                                        {{ section.settings.delivery_opt_2 | escape }}
+                                      </button>
+                                    {% endif %}
+                                  {% endif %}
+                                </div>
+                              </div>
+                            {% endif %}
+                          </div>
+                        </div>
+
+                        <div class="pdp-buybox__sub-price">
+                          {% assign sub_plan = first_selling_plan_group.selling_plans.first %}
+                          {% if sub_plan != blank %}
+                            {% assign sub_price_adj = sub_plan.price_adjustments.first %}
+                            {% if sub_price_adj != blank and sub_price_adj.value > 0 %}
+                              <span class="pdp-buybox__sub-price-current">
+                                {% if sub_price_adj.value_type == 'percentage' %}
+                                  {%- assign discount_amount = current_variant.price | times: sub_price_adj.value | divided_by: 100 -%}
+                                  {%- assign sub_final_price = current_variant.price | minus: discount_amount -%}
+                                  {{ sub_final_price | money }}
+                                {% else %}
+                                  {{ current_variant.price | minus: sub_price_adj.value | money }}
+                                {% endif %}
+                              </span>
+                              <s class="pdp-buybox__sub-price-compare">{{ current_variant.price | money }}</s>
+                            {% else %}
+                              <span class="pdp-buybox__sub-price-current">{{ current_variant.price | money }}</span>
+                            {% endif %}
+                          {% else %}
+                            <span class="pdp-buybox__sub-price-current">{{ current_variant.price | money }}</span>
+                          {% endif %}
+                          {% if section.settings.save_badge_text != blank %}
+                            <span class="pdp-buybox__save-badge">{{ section.settings.save_badge_text | escape }}</span>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </div>
+
+                    {%- comment -%} One-time option {%- endcomment -%}
+                    <div class="pdp-buybox__frequency-option pdp-buybox__frequency-option--onetime">
+                      <div class="pdp-buybox__onetime-content">
+                        <div class="pdp-buybox__radio-row">
+                          <input
+                            type="radio"
+                            name="purchase_option"
+                            id="onetime-option-{{ section.id }}"
+                            value="onetime"
+                            class="pdp-buybox__radio pdp-buybox__frequency-radio"
+                          >
+                          <label for="onetime-option-{{ section.id }}" class="pdp-buybox__radio-label">One-time Purchase</label>
+                        </div>
+                        <span class="pdp-buybox__onetime-price">{{ current_variant.price | money }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+
+            {%- comment -%} CTA + Guarantees {%- endcomment -%}
+            <div class="pdp-buybox__cta-wrapper">
+              <button
+                ref="addToCartBtn"
+                type="submit"
+                class="pdp-buybox__add-to-cart"
+                {% unless current_variant.available %}disabled{% endunless %}
+              >
+                {% if current_variant.available %}
+                  ADD TO CART
+                {% else %}
+                  SOLD OUT
+                {% endif %}
+              </button>
+
+              {% if section.settings.usp_1 != blank or section.settings.usp_2 != blank %}
+                <div class="pdp-buybox__usps">
+                  {% if section.settings.usp_1 != blank %}
+                    <div class="pdp-buybox__usp">
+                      <svg class="pdp-buybox__usp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      <span class="pdp-buybox__usp-text">{{ section.settings.usp_1 | escape }}</span>
+                    </div>
+                  {% endif %}
+                  {% if section.settings.usp_2 != blank %}
+                    <div class="pdp-buybox__usp">
+                      <svg class="pdp-buybox__usp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      <span class="pdp-buybox__usp-text">{{ section.settings.usp_2 | escape }}</span>
+                    </div>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          {% endform %}
+        </div>
+      </div>
+
+      {%- comment -%} Extra Content: Accordion + Upsells {%- endcomment -%}
+      <div class="pdp-buybox__extra">
+        {%- comment -%} Accordion {%- endcomment -%}
+        {% assign accordion_blocks = section.blocks | where: 'type', 'accordion-item' %}
+        {% if accordion_blocks.size > 0 %}
+          <div class="pdp-buybox__accordion">
+            {% for block in accordion_blocks %}
+              <div class="pdp-buybox__accordion-row" {{ block.shopify_attributes }}>
+                <button
+                  type="button"
+                  class="pdp-buybox__accordion-header"
+                  aria-expanded="false"
+                >
+                  <span class="pdp-buybox__accordion-heading">{{ block.settings.heading | escape }}</span>
+                  <svg class="pdp-buybox__accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <div class="pdp-buybox__accordion-body">
+                  <div class="pdp-buybox__accordion-content">
+                    {{ block.settings.content }}
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {%- comment -%} Upsell Products {%- endcomment -%}
+        {% if section.settings.upsell_product_1 != blank or section.settings.upsell_product_2 != blank %}
+          <div class="pdp-buybox__upsells">
+            {% if section.settings.upsell_heading != blank %}
+              <h3 class="pdp-buybox__upsells-heading">{{ section.settings.upsell_heading | escape }}</h3>
+            {% endif %}
+            <div class="pdp-buybox__upsells-list">
+              {% if section.settings.upsell_product_1 != blank %}
+                {% render 'pdp-upsell-card', upsell_product: section.settings.upsell_product_1 %}
+              {% endif %}
+              {% if section.settings.upsell_product_2 != blank %}
+                {% render 'pdp-upsell-card', upsell_product: section.settings.upsell_product_2 %}
+              {% endif %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</pdp-buybox-component>
+
+{% schema %}
+{
+  "name": "t:names.pdp_buybox",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:content.gallery"
+    },
+    {
+      "type": "text",
+      "id": "gallery_badge_text",
+      "label": "t:settings.gallery_badge",
+      "default": "FREE WELCOME KIT"
+    },
+    {
+      "type": "header",
+      "content": "t:content.info_panel"
+    },
+    {
+      "type": "color",
+      "id": "info_panel_bg",
+      "label": "t:settings.info_panel_bg",
+      "default": "#2A523F"
+    },
+    {
+      "type": "text",
+      "id": "badge_1_text",
+      "label": "t:settings.badge_1_text",
+      "default": "NEW"
+    },
+    {
+      "type": "color",
+      "id": "badge_1_bg",
+      "label": "t:settings.badge_1_bg",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "badge_1_color",
+      "label": "t:settings.badge_1_color",
+      "default": "#141414"
+    },
+    {
+      "type": "text",
+      "id": "badge_2_text",
+      "label": "t:settings.badge_2_text",
+      "default": "40% OFF FIRST ORDER"
+    },
+    {
+      "type": "color",
+      "id": "badge_2_bg",
+      "label": "t:settings.badge_2_bg",
+      "default": "#EC0606"
+    },
+    {
+      "type": "color",
+      "id": "badge_2_color",
+      "label": "t:settings.badge_2_color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:settings.content"
+    },
+    {
+      "type": "text",
+      "id": "link_text",
+      "label": "t:settings.link_text",
+      "default": "Supplement Facts"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "t:settings.link_url"
+    },
+    {
+      "type": "header",
+      "content": "t:content.subscription"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_subscription",
+      "label": "t:settings.enable_subscription",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "sub_badge_text",
+      "label": "t:settings.sub_badge_text",
+      "default": "MOST POPULAR"
+    },
+    {
+      "type": "color",
+      "id": "sub_badge_bg",
+      "label": "t:settings.sub_badge_bg",
+      "default": "#E1F0E2"
+    },
+    {
+      "type": "text",
+      "id": "save_badge_text",
+      "label": "t:settings.save_badge_text",
+      "default": "SAVE $35"
+    },
+    {
+      "type": "richtext",
+      "id": "sub_benefits",
+      "label": "t:settings.sub_benefits"
+    },
+    {
+      "type": "text",
+      "id": "delivery_label",
+      "label": "t:settings.delivery_label",
+      "default": "Delivered every:"
+    },
+    {
+      "type": "text",
+      "id": "delivery_opt_1",
+      "label": "t:settings.delivery_opt_1",
+      "default": "3 weeks"
+    },
+    {
+      "type": "text",
+      "id": "delivery_opt_2",
+      "label": "t:settings.delivery_opt_2",
+      "default": "4 weeks"
+    },
+    {
+      "type": "header",
+      "content": "t:content.cta"
+    },
+    {
+      "type": "text",
+      "id": "usp_1",
+      "label": "t:settings.usp_1",
+      "default": "30-day money-back guarantee"
+    },
+    {
+      "type": "text",
+      "id": "usp_2",
+      "label": "t:settings.usp_2",
+      "default": "Delay or cancel anytime"
+    },
+    {
+      "type": "header",
+      "content": "t:content.upsell"
+    },
+    {
+      "type": "text",
+      "id": "upsell_heading",
+      "label": "t:settings.upsell_heading",
+      "default": "You may also like"
+    },
+    {
+      "type": "product",
+      "id": "upsell_product_1",
+      "label": "t:settings.upsell_product_1"
+    },
+    {
+      "type": "product",
+      "id": "upsell_product_2",
+      "label": "t:settings.upsell_product_2"
+    },
+    {
+      "type": "header",
+      "content": "t:content.appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:settings.color_scheme"
+    },
+    {
+      "type": "header",
+      "content": "t:content.padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "t:settings.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "t:settings.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tag",
+      "name": "t:names.tag",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:settings.tag_text",
+          "default": "Tag"
+        },
+        {
+          "type": "color",
+          "id": "bg_color",
+          "label": "t:settings.tag_bg_color",
+          "default": "#F5FAF6"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "t:settings.tag_text_color",
+          "default": "#2A523F"
+        }
+      ]
+    },
+    {
+      "type": "accordion-item",
+      "name": "t:names.accordion_item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:settings.accordion_heading",
+          "default": "Heading"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:settings.accordion_content"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.pdp_buybox",
+      "blocks": [
+        {
+          "type": "tag",
+          "settings": {
+            "text": "Fresh & Citrusy",
+            "bg_color": "#F5FAF6",
+            "text_color": "#2A523F"
+          }
+        },
+        {
+          "type": "tag",
+          "settings": {
+            "text": "Flavorful Nutrition",
+            "bg_color": "#F5FAF6",
+            "text_color": "#2A523F"
+          }
+        },
+        {
+          "type": "tag",
+          "settings": {
+            "text": "Energy + Immunity",
+            "bg_color": "#F5FAF6",
+            "text_color": "#2A523F"
+          }
+        },
+        {
+          "type": "accordion-item",
+          "settings": {
+            "heading": "Description"
+          }
+        },
+        {
+          "type": "accordion-item",
+          "settings": {
+            "heading": "Benefits"
+          }
+        },
+        {
+          "type": "accordion-item",
+          "settings": {
+            "heading": "How to use"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

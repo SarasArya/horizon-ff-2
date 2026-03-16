@@ -1,0 +1,70 @@
+{% doc %}
+  PDP Upsell Product Card
+
+  Renders a compact horizontal product card for upselling within the PDP buybox.
+  Shows product image, title, star rating, price, and a quick-add button.
+
+  @param upsell_product {Object} Product object (required)
+
+  @example
+    {% render 'pdp-upsell-card', upsell_product: product %}
+{% enddoc %}
+
+{% liquid
+  assign upsell_product = upsell_product | default: empty
+  unless upsell_product != empty
+    break
+  endunless
+  assign upsell_variant = upsell_product.selected_or_first_available_variant
+%}
+
+<div class="pdp-upsell-card">
+  <div class="pdp-upsell-card__left">
+    {% if upsell_product.featured_image != blank %}
+      <img
+        class="pdp-upsell-card__image"
+        src="{{ upsell_product.featured_image | image_url: width: 176 }}"
+        alt="{{ upsell_product.featured_image.alt | escape }}"
+        width="88"
+        height="88"
+        loading="lazy"
+      >
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'pdp-upsell-card__image' }}
+    {% endif %}
+
+    <div class="pdp-upsell-card__info">
+      <div class="pdp-upsell-card__title-rating">
+        <a href="{{ upsell_product.url }}" class="pdp-upsell-card__title">
+          {{ upsell_product.title | escape }}
+        </a>
+        <div class="pdp-upsell-card__rating">
+          <div class="pdp-upsell-card__stars">
+            {% for i in (1..5) %}
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#141414" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            {% endfor %}
+          </div>
+          <span class="pdp-upsell-card__rating-num">4.9</span>
+        </div>
+      </div>
+
+      <div class="pdp-upsell-card__pricing">
+        <span class="pdp-upsell-card__price">{{ upsell_variant.price | money }}</span>
+        {% if upsell_variant.compare_at_price > upsell_variant.price %}
+          <s class="pdp-upsell-card__compare-price">{{ upsell_variant.compare_at_price | money }}</s>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="pdp-upsell-card__add-btn"
+    data-variant-id="{{ upsell_variant.id }}"
+    {% unless upsell_variant.available %}disabled{% endunless %}
+  >
+    ADD
+  </button>
+</div>
